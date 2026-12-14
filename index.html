@@ -66,7 +66,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .sosb{display:inline-grid;place-items:center;min-height:38px;min-width:38px;padding:0 8px;border-radius:99px;background:var(--bg);border:2px solid #b3261e;color:#b3261e;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.5px}
 header .wrap{flex-wrap:nowrap}.logo{flex:0 1 auto;min-width:0;white-space:nowrap}.logo>span{overflow:hidden;text-overflow:ellipsis}.hd{flex:none}.hd>*{flex:none;white-space:nowrap}
 .logo .mute{font-size:13px}
-@media(max-width:560px){.hd{gap:5px}.hd .lang,.sosb{min-height:34px;min-width:34px}.hd .lang{padding:0 8px}#theme,#srb,#fsb{width:34px!important}.sup{min-height:34px;padding:0 11px}.sup span{display:none}.logo{gap:8px}}
+@media(max-width:560px){.hd{gap:6px}.sosb,#mnb{min-height:36px;min-width:36px}.sup{min-height:36px;padding:0 12px}.logo{gap:8px}}@media(max-width:350px){.sup span{display:none}}@media(max-width:560px){html[data-fs=lg] .sup span{display:none}html[data-fs=lg] .sup{padding:0 10px}}
+.hd{position:relative}#mnb{width:40px;padding:0;display:inline-grid;place-items:center}#mnb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}#mnb[aria-expanded=true]{background:var(--acc2);border-color:var(--acc)}
+.mnu{position:absolute;right:0;top:calc(100% + 10px);width:min(290px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.22);padding:6px;z-index:30;white-space:normal}
+.mnu button,.mnu a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;text-decoration:none;cursor:pointer}.mnu button:hover,.mnu a:hover{background:var(--card)}.mnu .mi{font-size:20px;text-align:center}.mnu hr{border:0;border-top:1px solid var(--line);margin:4px 8px}
+.mnu .sw{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:.2s}.mnu .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.mnu .sw.on{background:var(--ok)}.mnu .sw.on::after{left:21px}.mnu small{color:var(--mute);font-size:13px}
 @media(max-width:439px){.logo .mute{display:none}}
 @media(max-width:330px){.logo>span{display:none}}
 .lang{min-height:38px;padding:0 10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;cursor:pointer;font-size:14px}
@@ -74,8 +78,9 @@ header .wrap{flex-wrap:nowrap}.logo{flex:0 1 auto;min-width:0;white-space:nowrap
 </style>
 <header><div class="wrap">
 <a class="logo" href="#home"><i>返</i><span>Okaeshi <span class="mute" style="font-weight:500" data-t="tag">คืนภาษีญี่ปุ่น</span></span></a>
-<div class="hd"><a class="sosb" href="#sos" aria-label="SOS emergency">SOS</a><a class="sup" href="#about"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span data-t="supb">สนับสนุน</span></a><button class="lang" id="srb" aria-label="Search" style="width:38px;padding:0"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:middle"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button class="lang" id="fsb" aria-label="Large text" style="width:38px;padding:0;font-weight:700">Aa</button><button class="lang" id="theme" aria-label="Dark / light mode" style="width:38px;padding:0">🌙</button><button class="lang" id="lang">EN</button></div>
-</div></header>
+<div class="hd"><a class="sosb" href="#sos" aria-label="SOS emergency">SOS</a><a class="sup" href="#about"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span data-t="supb">สนับสนุน</span></a><button class="lang" id="mnb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="mnu" id="mnu" hidden></div>
+<span hidden><button id="srb"></button><button id="fsb"></button><button id="theme"></button><button id="lang"></button></span></div></div></header>
 <div class="wrap"><div class="adslot" data-slot="top"></div></div>
 
 <style>
@@ -385,7 +390,7 @@ textarea{resize:vertical}
 .phg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pht{display:grid;justify-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.pht span{font-size:26px}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.phs a{display:grid;justify-items:center;padding:10px 4px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:center}.phs b{font-size:24px;color:var(--acc)}.phs small{font-size:12px;color:var(--mute)}
 .fli{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.flt{color:#fff;padding:10px 14px;font-size:18px;letter-spacing:.5px}.flb{display:grid;gap:6px;padding:12px 14px}.flb>span{font-size:15px}
-.tc.flash2{outline:3px solid var(--acc);outline-offset:2px}@media(max-width:440px){html.abt .sup{display:none}html:not(.abt) .logo>span{display:none}}
+.tc.flash2{outline:3px solid var(--acc);outline-offset:2px}
 html[data-fs=lg] body{zoom:1.15}#fsb[aria-pressed=true]{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
 .acw{position:relative}.acl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:320px;overflow:auto}.acl button{display:flex;width:100%;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}.acl button:last-child{border:0}.acl small{display:block;color:var(--mute);font-size:13px}.acl .chip{font-style:normal;flex:none}
 .spg{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.spg>b{display:block;margin-bottom:4px}.spg ul{margin:0;padding-left:20px}.spg li{margin:5px 0;font-size:15px}.spg li small{display:block;color:var(--mute);font-size:13px}.pst{display:grid;gap:8px;margin-top:14px}.pst>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.pst>div>span{font-size:24px;text-align:center}.pst p{margin:0;font-size:15px}.pst b{display:block;margin-bottom:2px}
@@ -1547,7 +1552,7 @@ function openSearch(){const o=ovl('srch',`<div class="sbox"><div class="srow"><i
 $('#srb').onclick=openSearch;
 // ===== onboarding
 const ONB=[['📸','ถ่ายใบเสร็จ แล้วรู้ทันทีว่าไปคืนภาษีที่เว็บไหน','Snap a receipt — see which refund site to use','ใบเสร็จเก็บในเครื่องคุณเท่านั้น เว็บนับวันให้ และเตือนก่อนครบ 90 วัน','Receipts stay on your phone. We count the days and remind you before 90 days'],
- ['🧰','มีเครื่องมือเที่ยวญี่ปุ่นครบในที่เดียว','Every Japan-trip tool in one place','อากาศ & ฟูจิ, รถไฟ, ประโยคญี่ปุ่น, หารบิล, ไซซ์, ฉุกเฉิน — กด 🔍 ด้านบนเพื่อค้นหาอะไรก็ได้','Weather & Fuji, trains, phrases, split bill, sizes, SOS — tap 🔍 at the top to find anything'],
+ ['🧰','มีเครื่องมือเที่ยวญี่ปุ่นครบในที่เดียว','Every Japan-trip tool in one place','อากาศ & ฟูจิ, รถไฟ, ประโยคญี่ปุ่น, หารบิล, ไซซ์, ฉุกเฉิน — กดปุ่ม ☰ มุมขวาบน เพื่อค้นหา เปลี่ยนภาษา ตัวหนังสือใหญ่ หรือโหมดมืด','Weather & Fuji, trains, phrases, split bill, sizes, SOS — tap ☰ at the top right to search, change language, text size or dark mode'],
  ['✈️','วันบินกลับ ทำตามเช็กลิสต์ ไม่พลาดเงินคืน','On departure day, follow the checklist','ตั้งค่าที่ชอบได้เลย','Pick your settings']];
 function showOnb(i){const s=ONB[i],last=i==ONB.length-1;const o=ovl('onb',`<div class="onb"><div class="onb-i">${s[0]}</div><h2>${tt(s[1],s[2])}</h2><p>${tt(s[3],s[4])}</p>
  ${last?`<div class="onb-set"><button class="btn" id="ob-l">🌐 ${L=='th'?'English':'ภาษาไทย'}</button><button class="btn" id="ob-f" aria-pressed="${ls.get('tr_fs','')=='lg'}">🔠 ${tt('ตัวหนังสือใหญ่','Large text')} ${ls.get('tr_fs','')=='lg'?'✓':''}</button><button class="btn" id="ob-t">✏️ ${tt('ปรับแถบเมนู','Bottom bar')}</button></div>`:''}
@@ -1574,6 +1579,24 @@ function renderPhase(){const el=$('#phase');if(!el)return;const ph=phaseSel||aut
  el.innerHTML=`<div class="card phc"><div class="phh"><b>${H[ph][0]} ${H[ph][1]}</b><div class="phx">${['pre','trip','go'].map(k=>`<button data-ph="${k}" class="${k==ph?'on':''}" aria-label="${H[k][1]}">${H[k][0]}</button>`).join('')}</div></div>${body}</div>`;
  el.onclick=e=>{const b=e.target.closest('[data-ph]');if(b){phaseSel=b.dataset.ph==autoPhase()?'':b.dataset.ph;ls.set('tr_phase',phaseSel);renderPhase();return}
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;if(a[0]=='#')location.hash=a.slice(1);else if(a.startsWith('t:'))goTool(a.slice(2));else if(a.startsWith('u:'))window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.slice(2)),'_blank','noopener')}}
+
+
+function paintMenu(){const m=$('#mnu');if(!m)return;const dk=isDark(),fs=ls.get('tr_fs','')=='lg';
+ m.innerHTML=`<button data-m="srch"><span class="mi">🔍</span><span>${tt('ค้นหาทั้งเว็บ','Search everything')}</span></button>
+ <hr><button data-m="fs" role="switch" aria-checked="${fs}"><span class="mi">🔠</span><span>${tt('ตัวหนังสือใหญ่','Large text')}</span><i class="sw ${fs?'on':''}"></i></button>
+ <button data-m="theme" role="switch" aria-checked="${dk}"><span class="mi">${dk?'🌙':'☀️'}</span><span>${tt('โหมดมืด','Dark mode')}</span><i class="sw ${dk?'on':''}"></i></button>
+ <button data-m="lang"><span class="mi">🌐</span><span>${tt('ภาษา','Language')}</span><small>${L=='th'?'ไทย → English':'English → ไทย'}</small></button>
+ <hr><button data-m="tabs"><span class="mi">✏️</span><span>${tt('ปรับแถบเมนูด้านล่าง','Customize bottom bar')}</span></button>
+ <a href="#help" data-m="help"><span class="mi">❓</span><span>${tt('วิธีใช้ & คำถามที่พบบ่อย','How to use & FAQ')}</span></a>
+ <button data-m="onb"><span class="mi">👋</span><span>${tt('ดูคำแนะนำการใช้งาน','Show the intro')}</span></button>`}
+function mnuOpen(on){const m=$('#mnu'),b=$('#mnb');if(on)paintMenu();m.hidden=!on;b.setAttribute('aria-expanded',on)}
+$('#mnb').onclick=e=>{e.stopPropagation();mnuOpen($('#mnu').hidden)};
+$('#mnu').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;
+ if(k=='srch'){mnuOpen(false);openSearch()}if(k=='fs'){setFS(ls.get('tr_fs','')!='lg');paintMenu()}if(k=='theme'){$('#theme').click();paintMenu()}if(k=='lang'){$('#lang').click();paintMenu()}
+ if(k=='tabs'){mnuOpen(false);openTabEd()}if(k=='help')mnuOpen(false);if(k=='onb'){mnuOpen(false);showOnb(0)}};
+document.addEventListener('click',e=>{if(!e.isTrusted||e.target.closest('#mnu,#mnb'))return;const m=$('#mnu');if(m&&!m.hidden)mnuOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#mnu').hidden)mnuOpen(false)});
+window.addEventListener('hashchange',()=>mnuOpen(false));
 
 lang();
 if(!ls.get('tr_onb',0)&&!R.length)setTimeout(()=>showOnb(0),400);
