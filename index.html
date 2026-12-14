@@ -324,6 +324,11 @@ textarea{resize:vertical}
 .ph{display:grid;gap:8px}.ph div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .ph b{font-size:18px;display:block}.ph small{color:var(--mute);display:block}
 .ph button{min-height:40px;min-width:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.sosq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.sosq a{display:grid;place-items:center;padding:14px 8px;border-radius:16px;background:#b3261e;color:#fff;text-decoration:none;text-align:center;font-weight:600}.sosq a b{font-size:34px;line-height:1.1}
+.emc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.emc button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}.emc button.on{background:var(--accb);border-color:var(--accb);color:#fff}
+.emb{display:grid;gap:10px}.emb .ea{font-size:15px}.emb .ea span{display:block;color:var(--mute)}
+.btn.g{background:#1e8e4e;border-color:#1e8e4e;color:#fff;min-height:58px;font-size:19px;font-weight:600}.emb .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.emb .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tel{display:grid;gap:8px}.tel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
 .tel a b{font-size:20px;color:var(--warm)}.tel a.n b{color:var(--acc);font-size:17px}
 .clk{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.clk div{padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}.clk b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
@@ -397,6 +402,7 @@ textarea{resize:vertical}
 .who button[aria-pressed=true]{color:#fff;border-color:transparent}
 .sumx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;border-radius:12px;background:var(--acc2);font-size:15px}.sumx b{font-size:18px}
 </style>
+<section class="view" id="v-sos"><div class="wrap" id="sos-box"></div></section>
 <section class="view" id="v-split"><div class="wrap">
 <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="sp-h"></h2><button class="btn p" id="sp-new"></button></div>
 <p class="mute" id="sp-n"></p>
@@ -625,10 +631,10 @@ function lang(){
  $('#ratet').innerHTML=`<tr><th>${d('cat')}</th><th>${d('rt')}</th><th>${d('ex')}</th></tr>`+CATS.map(c=>`<tr><td>${esc(cn(c))}</td><td>${c[1]}%</td><td>¥${back(10000,c[0]).toLocaleString()}</td></tr>`).join('');
  $('#chainlist').innerHTML=CH.map(c=>`<option value="${esc(chName(c))}">${esc(c[1])}</option>`).join('');
  $('#f-store').placeholder=d('typ');
- route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof renderAds=='function')renderAds();
+ route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof renderSOS=='function')renderSOS();if(typeof renderAds=='function')renderAds();
 }
-function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v!='help'&&v!='split'&&!TABS.some(t=>t[0]==v))v='home';
- $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='tools'&&typeof renderCus=='function')renderCus();$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||(v=='split'&&a.dataset.v=='tools')));window.scrollTo(0,0)}
+function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v!='help'&&v!='split'&&v!='sos'&&!TABS.some(t=>t[0]==v))v='home';
+ $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='sos'&&typeof renderSOS=='function')renderSOS();if(v=='tools'&&typeof renderCus=='function')renderCus();$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||((v=='split'||v=='sos')&&a.dataset.v=='tools')));window.scrollTo(0,0)}
 
 /* images */
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=typeof src=='string'?src:URL.createObjectURL(src)})}
@@ -791,12 +797,8 @@ function renderTools(){
   <ul class="mute" style="margin:6px 0 0;padding-inline-start:1.2em"><li>${tt('เครื่องดื่มแอลกอฮอล์ไม่เกิน 1 ลิตร','Alcohol: up to 1 litre')}</li><li>${tt('บุหรี่ไม่เกิน 200 มวน','Cigarettes: up to 200')}</li><li>${tt('ของที่ดูเป็นการซื้อไปขาย ต้องเสียภาษีแม้ไม่ถึง 20,000 บาท ยาและเครื่องสำอางบางชนิดเป็นของควบคุม','Goods for resale are taxed even under 20,000 baht; some medicines and cosmetics are restricted')}</li></ul>`),
  card('t-size','👟','#1d4f91',tt('เทียบไซซ์รองเท้า / เสื้อผ้า','Shoe & clothing sizes'),`<div class="chips" id="sz-t"><button data-t="w">${tt('รองเท้าผู้หญิง','Women shoes')}</button><button data-t="m">${tt('รองเท้าผู้ชาย','Men shoes')}</button><button data-t="c">${tt('เสื้อผ้า','Clothes')}</button></div><div style="overflow-x:auto"><table class="tbl" id="sz"></table></div><span class="mute">${tt('ตัวเลขโดยประมาณ แต่ละแบรนด์ต่างกันได้ ควรลองก่อนซื้อ รองเท้าญี่ปุ่นบอกขนาดเป็นเซนติเมตรของความยาวเท้า','Approximate; brands vary — try before buying. Japanese shoe sizes are foot length in cm.')}</span>`),
  card('t-ph','あ','#c4561f',tt('ประโยคญี่ปุ่นสำหรับช้อป','Shopping phrases'),`<span class="mute">${tt('กด 🔊 ฟังเสียง หรือกด ⛶ ขยายเต็มจอให้พนักงานอ่าน','Tap 🔊 to hear it, or ⛶ to show staff full-screen')}</span><div class="ph" id="ph">${PH.map((p,i)=>`<div><span><b lang="ja">${p[0]}</b><small>${p[1]}</small><small>${tt(p[2],p[3])}</small></span><button data-say="${i}" aria-label="speak">🔊</button><button data-big="${i}" aria-label="show">⛶</button></div>`).join('')}</div>`),
- card('t-sos','!','#b3261e',tt('เบอร์ฉุกเฉินและสถานทูต','Emergency & embassy'),`<div class="tel"><a href="tel:110"><span>${tt('ตำรวจ','Police')}</span><b>110</b></a><a href="tel:119"><span>${tt('รถพยาบาล / ดับเพลิง','Ambulance / Fire')}</span><b>119</b></a>
-  <a class="n" href="tel:+815038162787"><span>${tt('สายด่วนนักท่องเที่ยว JNTO 24 ชม. (อังกฤษ จีน เกาหลี)','JNTO Visitor Hotline, 24h (EN/CN/KR)')}</span><b>050-3816-2787</b></a>
-  <a class="n" href="tel:+81357892433"><span>${tt('สถานเอกอัครราชทูตไทย โตเกียว','Royal Thai Embassy, Tokyo')}</span><b>03-5789-2433</b></a>
-  <a class="n" href="tel:+81662629226"><span>${tt('สถานกงสุลใหญ่ โอซาก้า','Thai Consulate-General, Osaka')}</span><b>06-6262-9226</b></a>
-  <a class="n" href="tel:+81927399088"><span>${tt('สถานกงสุลใหญ่ ฟุกุโอกะ','Thai Consulate-General, Fukuoka')}</span><b>092-739-9088</b></a></div>
-  <span class="mute">${tt('เบอร์ฉุกเฉิน 24 ชม. สำหรับคนไทย ดูที่','For the 24-hour hotline for Thai nationals, see')} <a href="https://site.thaiembassy.jp/th/">${tt('เว็บสถานทูต','the embassy website')}</a></span>`),
+ card('t-sos','!','#b3261e',tt('เบอร์ฉุกเฉินและสถานทูต','Emergency & embassy'),`<div class="tel"><a href="tel:110"><span>${tt('ตำรวจ','Police')}</span><b>110</b></a><a href="tel:119"><span>${tt('รถพยาบาล / ดับเพลิง','Ambulance / Fire')}</span><b>119</b></a></div>
+  <a class="btn g" href="#sos" style="text-decoration:none">${tt('โทรหาสถานทูต / นำทางไปสถานทูต','Call or get directions to the embassy')}</a>`),
  card('t-ap','✈','#2b2160',tt('จุดคืนภาษีในสนามบิน','Airport refund points'),`<span class="mute">${tt('ทุกสนามบิน: สแกนพาสปอร์ตที่ตู้ศุลกากรในโถงขาออกก่อนโหลดกระเป๋า สนามบินใหญ่ 7 แห่งทำผ่าน Visit Japan Web ได้ด้วย','All airports: scan your passport at the customs kiosk in departures before checking bags. The 7 big airports also accept Visit Japan Web.')}</span>
   <div class="ap">${[['Haneda 羽田',tt('เงินสด: Self Tax Refund อาคาร 2 และ 3 อยู่หลังผ่านตม.','Cash: Self Tax Refund at T2 and T3, after departure formalities'),'https://tokyo-haneda.com/en/service/facilities/tax_refund.html'],['Narita 成田',tt('เงินสด: Self Tax Refund และ Cash Japan','Cash: Self Tax Refund and Cash Japan'),'https://www.narita-airport.jp/en/news/refund/'],['Kansai 関西',tt('เงินสด: Cash Japan','Cash: Cash Japan'),''],['Chubu Centrair 中部',tt('เงินสด: Cash Japan · ทำเรื่องคืนภาษีก่อนอย่างอื่น','Cash: Cash Japan · do the refund step first'),'https://www.centrair.jp/en/taxrefund/'],['Fukuoka 福岡 · New Chitose 新千歳 · Kobe 神戸',tt('เงินสด: Cash Japan','Cash: Cash Japan'),''],['Naha 那覇',tt('เงินสด: Self Tax Refund','Cash: Self Tax Refund'),'']].map(a=>`<div><b>${a[0]}</b>${esc(a[1])}${a[2]?` · <a href="${a[2]}">${tt('ข้อมูลสนามบิน','Airport info')} ↗</a>`:''}</div>`).join('')}</div>`),
  card('t-pack','🧳','#5d6680',tt('เช็กลิสต์จัดกระเป๋า','Packing checklist'),PACKL[L].map((g,gi)=>`<b style="margin-top:6px">${g[0]}</b>`+g[1].map((it,i)=>`<label style="display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:15px;min-height:36px"><input type="checkbox" data-pk="${gi}-${i}" style="width:20px;min-height:0;accent-color:var(--accb)" ${PACK[gi+'-'+i]?'checked':''}>${esc(it)}</label>`).join('')).join(''),true)
@@ -883,6 +885,41 @@ function renderAds(){$$('.adslot').forEach(el=>{const sl=el.dataset.slot,t=today
  el.innerHTML=`<a class="ad" href="mailto:${AD_MAIL}?subject=${encodeURIComponent('สนใจลงโฆษณาบน Okaeshi')}"><span class="tag">${tt('พื้นที่โฆษณา','Ad space')}</span><span><b>${tt('สนใจลงโฆษณากับ Okaeshi?','Advertise on Okaeshi?')}</b><span class="m">${tt('โปรโมตร้านหรือบริการของคุณให้นักท่องเที่ยวไทยที่ไปญี่ปุ่น ติดต่อ ','Reach Thai travellers heading to Japan. Contact ')}${AD_MAIL}</span></span><span class="btn">${tt('ติดต่อ','Contact')}</span></a>`})}
 
 /*SPLIT*/
+
+/* ===== embassy / SOS page ===== */
+const EMB=[
+ {id:'tyo',th:'สถานเอกอัครราชทูตไทย กรุงโตเกียว',en:'Royal Thai Embassy, Tokyo',cth:'โตเกียว',cen:'Tokyo',tel:'+81357892433',tels:'03-5789-2433',
+  jp:'〒141-0021 東京都品川区上大崎3-14-6',ad:'3-14-6 Kami-Osaki, Shinagawa-ku, Tokyo 141-0021',near:'สถานี Meguro (JR Yamanote) เดินประมาณ 10 นาที',neare:'About 10 min walk from Meguro Station (JR Yamanote)',q:'東京都品川区上大崎3-14-6 タイ王国大使館',lat:35.6347,lng:139.7192,web:'https://site.thaiembassy.jp/th/'},
+ {id:'osa',th:'สถานกงสุลใหญ่ ณ นครโอซากา',en:'Royal Thai Consulate-General, Osaka',cth:'โอซาก้า',cen:'Osaka',tel:'+81662629226',tels:'06-6262-9226',
+  jp:'〒541-0056 大阪府大阪市中央区久太郎町1-9-16 バンコック銀行ビル4階',ad:'Bangkok Bank Bldg. 4F, 1-9-16 Kyutaro-machi, Chuo-ku, Osaka 541-0056',near:'ใกล้สถานี Sakaisuji-Hommachi (รถไฟใต้ดิน)',neare:'Near Sakaisuji-Hommachi Station (subway)',q:'大阪府大阪市中央区久太郎町1-9-16 タイ王国総領事館',lat:34.6835,lng:135.5040,web:'https://osaka.thaiembassy.org/th/'},
+ {id:'fuk',th:'สถานกงสุลใหญ่ ณ นครฟุกุโอกะ',en:'Royal Thai Consulate-General, Fukuoka',cth:'ฟุกุโอกะ',cen:'Fukuoka',tel:'+81927399088',tels:'092-739-9088',
+  jp:'〒810-0001 福岡県福岡市中央区天神4-1-37 第一明星ビル2階',ad:'Dai Ichi Myojo Bldg. 2F, 4-1-37 Tenjin, Chuo-ku, Fukuoka 810-0001',near:'ย่านเท็นจิน ใกล้สถานี Tenjin (รถไฟใต้ดิน)',neare:'Tenjin area, near Tenjin Station (subway)',q:'福岡県福岡市中央区天神4-1-37 タイ王国総領事館',lat:33.5950,lng:130.4003,web:'https://fukuoka.thaiembassy.org/th/'}];
+let embSel=ls.get('tr_emb','tyo'),embMsg='';
+const ICPH='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>';
+const ICNAV='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+function renderSOS(){const box=$('#sos-box');if(!box)return;const e=EMB.find(x=>x.id==embSel)||EMB[0];
+ const dir='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.q);
+ box.innerHTML=`<h2>${tt('ฉุกเฉิน & สถานทูตไทย','Emergency & Thai embassy')}</h2>
+ <div class="sosq"><a href="tel:110"><b>110</b>${tt('ตำรวจ','Police')}</a><a href="tel:119"><b>119</b>${tt('รถพยาบาล / ดับเพลิง','Ambulance / Fire')}</a></div>
+ <div class="card"><h3>${tt('เลือกเมืองที่อยู่ใกล้คุณ','Choose the nearest city')}</h3>
+ <div class="emc">${EMB.map(x=>`<button data-emb="${x.id}" class="${x.id==e.id?'on':''}">${tt(x.cth,x.cen)}</button>`).join('')}<button id="emb-gps">📍 ${tt('หาที่ใกล้ฉัน','Find nearest')}</button></div>
+ ${embMsg?`<p class="mute" style="margin:0 0 10px">${esc(embMsg)}</p>`:''}
+ <div class="emb"><b style="font-size:19px">${esc(tt(e.th,e.en))}</b>
+  <div class="ea"><span lang="ja">${esc(e.jp)}</span><span>${esc(e.ad)}</span><span>🚉 ${esc(tt(e.near,e.neare))}</span></div>
+  <a class="btn g" href="tel:${e.tel}" style="text-decoration:none">${ICPH} ${tt('โทรเลย','Call now')} ${e.tels}</a>
+  <div class="two"><a class="btn p" href="${dir}" target="_blank" rel="noopener" style="text-decoration:none">${ICNAV} ${tt('นำทาง','Directions')}</a><button class="btn" id="emb-taxi">🚕 ${tt('ให้แท็กซี่ดู','Show taxi')}</button></div>
+  <span class="mute">${tt('ก่อนไปติดต่อ ควรโทรถามหรือเช็กวันเวลาทำการที่','Before visiting, call or check opening hours on')} <a href="${e.web}" target="_blank" rel="noopener">${tt('เว็บทางการ','the official website')}</a></span></div></div>
+ <div class="card" style="margin-top:12px"><div class="tel"><a class="n" href="tel:+815038162787"><span>${tt('สายด่วนนักท่องเที่ยว JNTO 24 ชม. (อังกฤษ จีน เกาหลี)','JNTO Visitor Hotline, 24h (EN/CN/KR)')}</span><b>050-3816-2787</b></a></div>
+ <span class="mute">${tt('เบอร์ฉุกเฉิน 24 ชม. สำหรับคนไทย ดูที่','For the 24-hour hotline for Thai nationals, see')} <a href="https://site.thaiembassy.jp/th/" target="_blank" rel="noopener">${tt('เว็บสถานทูต','the embassy website')}</a></span></div>`;
+ box.querySelectorAll('[data-emb]').forEach(b=>b.onclick=()=>{embSel=b.dataset.emb;ls.set('tr_emb',embSel);embMsg='';renderSOS()});
+ $('#emb-taxi').onclick=()=>{$('#fl-jp').textContent=e.jp.replace(/^〒\S+\s*/,'')+' までお願いします';$('#fl-ro').textContent=tt('"ช่วยไปที่อยู่นี้หน่อยครับ/ค่ะ" · ','"Please take me to this address" · ')+tt(e.th,e.en);$('#flash').classList.add('on')};
+ $('#emb-gps').onclick=()=>{if(!navigator.geolocation){embMsg=tt('เครื่องนี้หาตำแหน่งไม่ได้','Location not available');return renderSOS()}
+  embMsg=tt('กำลังหาตำแหน่ง...','Finding your location...');renderSOS();
+  navigator.geolocation.getCurrentPosition(p=>{const {latitude:a,longitude:o}=p.coords;let best=EMB[0],bd=1e9;
+   EMB.forEach(x=>{const d=Math.hypot(x.lat-a,(x.lng-o)*Math.cos(a*Math.PI/180))*111;if(d<bd){bd=d;best=x}});
+   embSel=best.id;ls.set('tr_emb',embSel);embMsg=tt(`ใกล้คุณที่สุด: ${best.cth} (ประมาณ ${Math.round(bd)} กม.)`,`Nearest: ${best.cen} (about ${Math.round(bd)} km)`);renderSOS()},
+   ()=>{embMsg=tt('ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง เลือกเมืองเองได้เลย','Location permission denied — pick a city instead');renderSOS()},{timeout:10000})};
+}
 /* ===== split bills ===== */
 let SP=ls.get('tr_split',{people:[],bills:[]}),bed=null,bDel=false,spReset=false;
 const PCOL=['#d7263d','#1f3a8a','#2f6f4f','#7a3fa0','#c4561f','#00808a','#8a6d3b','#b3261e','#1d4f91','#5d6680'];
