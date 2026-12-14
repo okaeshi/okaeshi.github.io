@@ -203,7 +203,7 @@ header .wrap{flex-wrap:nowrap}.logo{flex:0 1 auto;min-width:0;white-space:nowrap
 
 <style>
 .ck{display:grid;gap:10px;max-width:760px}
-.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin:0;color:var(--ink);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.ck label{display:grid;grid-template-columns:28px 40px minmax(0,1fr);gap:12px;align-items:start;margin:0;color:var(--ink);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
 .ck input{width:22px;height:22px;min-height:0;accent-color:var(--accb);margin-top:2px}
 .ck b{display:block}
 .warn{border-left:4px solid var(--warm);background:var(--acc2);padding:12px 14px;border-radius:0 12px 12px 0;max-width:760px;margin:12px 0 18px}
@@ -211,7 +211,10 @@ header .wrap{flex-wrap:nowrap}.logo{flex:0 1 auto;min-width:0;white-space:nowrap
 <section class="view" id="v-depart"><div class="wrap">
 <h2 data-t="dh">เช็กลิสต์วันบินกลับ</h2>
 <div class="warn" data-t="dw">ทำขั้นตอนศุลกากรก่อนโหลดกระเป๋าเสมอ ถ้าโหลดกระเป๋าไปแล้วจะขอดึงกลับมาไม่ได้ และจะไม่ได้เงินคืน</div>
+<div id="dp-top"></div>
+<div id="dp-prog"></div>
 <div class="ck" id="ck"></div>
+<div id="dp-more"></div>
 </div></section>
 
 <style>
@@ -357,6 +360,15 @@ textarea{resize:vertical}
 .wf{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}.wf>span{font-size:34px;text-align:center}.wf small{display:block;color:var(--mute);font-size:14px}
 .wpop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.wpop span{text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 2px}.wpop small{display:block;color:var(--mute);font-size:12px}.wpop b{font-size:15px}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}.wk>div{display:grid;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 0}.wk small{font-size:11px;color:var(--mute)}.wk span{font-size:22px}.wk b{font-size:15px}.wk .pp{color:#3b6fd8}
+.hgh{display:block;margin:12px 0 6px;font-size:15px}.emc.hgc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}.hgc .btn{font-size:14px;padding:8px 10px;justify-content:flex-start;text-align:left;line-height:1.25}
+.ck .cki{font-size:28px;line-height:1;text-align:center}
+.dph{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.dpc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}.dpc div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}.dpc b{display:block;font-size:30px;color:var(--acc);line-height:1.1}.dpc small{color:var(--mute)}
+.dps{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;background:light-dark(#e6f4ec,#163325);color:var(--ink);text-decoration:none}.dps.w{background:var(--gold)}.dps>span:first-child{font-size:24px}.dps small{display:block;color:var(--mute)}
+.dpp{max-width:760px;margin:0 0 10px}.dpp .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.dpp .bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}.dpp span{display:block;margin-top:6px;color:var(--ok);font-weight:600}
+.dfl{display:flex;align-items:start;justify-content:space-between;gap:2px;margin-bottom:14px}.dfl>div{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:4px;text-align:center}.dfl>div span{width:48px;height:48px;border-radius:50%;background:var(--acc2);display:grid;place-items:center;font-size:26px}.dfl small{font-size:12px;line-height:1.25}.dfl i{color:var(--mute);font-style:normal;font-size:18px;margin-top:14px}
+.dtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.dtg .card{display:grid;gap:4px;align-content:start}.dti{font-size:34px}
+.tq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}.tq a,.tq button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:inherit;font-size:13px;line-height:1.25;text-align:center;min-height:0;cursor:pointer}.tq span{font-size:26px}@media(min-width:700px){.tq{grid-template-columns:repeat(6,minmax(0,1fr))}}.tc{scroll-margin-top:80px}.tc.flash{outline:3px solid var(--acc);outline-offset:2px;transition:outline .3s}
 .spg{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.spg>b{display:block;margin-bottom:4px}.spg ul{margin:0;padding-left:20px}.spg li{margin:5px 0;font-size:15px}.spg li small{display:block;color:var(--mute);font-size:13px}.pst{display:grid;gap:8px;margin-top:14px}.pst>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.pst>div>span{font-size:24px;text-align:center}.pst p{margin:0;font-size:15px}.pst b{display:block;margin-bottom:2px}
 .lines{display:grid;gap:8px}.ln{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.ln>button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:0;background:none;color:var(--ink);text-align:start;cursor:pointer;font:inherit}
 .ln .lc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}.ln b{display:block}.ln small{display:block;color:var(--mute);font-size:13px}
@@ -662,7 +674,7 @@ function lang(){
  $('#tab').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}" class="${t[0]=='about'?'hl':''}"><svg viewBox="0 0 24 24"><path d="${t[2]}"/></svg>${d(t[1])}</a>`).join('');
  const opt=OPS.map(o=>`<option value="${o.k}">${esc(on(o))}</option>`).join('');$('#f-op').innerHTML=opt;$('#s-op').innerHTML=opt;
  $('#ops').innerHTML=OPS.slice(0,5).map(o=>`<div class="card op"><h3><i style="background:${o.c}"></i>${esc(on(o))}</h3><p>${esc(o[L])}</p>${o.url?`<a class="btn" href="${o.url}">${d('site')} ↗</a>`:`<span class="mute">${d('noweb')}</span>`}</div>`).join('');
- $('#ck').innerHTML=d('ck').map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${CK[i]?'checked':''}><span><b>${esc(c[0])}</b><span class="mute">${esc(c[1])}</span></span></label>`).join('');
+ $('#ck').innerHTML=d('ck').map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${CK[i]?'checked':''}><span class="cki">${CKI[i]||'✅'}</span><span><b>${esc(c[0])}</b><span class="mute">${esc(c[1])}</span></span></label>`).join('');if(typeof renderDep=='function')renderDep();
  $('#gs').innerHTML=d('gs').map(g=>`<li><div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div></li>`).join('');
  $('#faq').innerHTML=d('faq').map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
  $('#sg-type').innerHTML=d('sgty').map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('');
@@ -761,7 +773,7 @@ $('#rl').onclick=async e=>{const c=e.target.closest('.r');if(!c)return;const r=R
  if(e.target.closest('[data-edit]')){openEd(r);return}
  if(e.target.closest('[data-cal]')){saveICS([r]);return}
  const b=e.target.closest('[data-s]');if(b){const s=+b.dataset.s;r.st=r.st>=s?s-1:s;saveR();renderR()}};
-$('#ck').onchange=e=>{const i=e.target.dataset.i;if(i!=null){CK[i]=e.target.checked;ls.set('tr_ck',CK)}};
+$('#ck').onchange=e=>{const i=e.target.dataset.i;if(i!=null){CK[i]=e.target.checked;ls.set('tr_ck',CK);depProg()}};
 
 /* stores */
 function allStores(){return db?S:LS}
@@ -817,6 +829,8 @@ en:[['Before flying out',['Passport','Flight ticket / boarding pass','Hotel book
 function card(id,ic,col,h,body,wide){return `<div class="card tc${wide?' wide':''}" id="${id}"><h3><i style="background:${col}">${ic}</i>${esc(h)}</h3>${body}</div>`}
 function renderTools(){
  $('#tl-h').textContent=tt('เครื่องมือช่วยเที่ยวญี่ปุ่น','Japan trip tools');
+ if(!$('#tq')){const q=document.createElement('div');q.id='tq';q.className='tq';$('#tl-h').after(q);q.onclick=e=>{const x=e.target.closest('[data-go]');if(!x)return;const el=$('#'+x.dataset.go);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}}}
+ $('#tq').innerHTML=[['#weather','🌤️',tt('อากาศ & ฟูจิ','Weather')],['#train','🚃',tt('รถไฟ','Trains')],['#talk','💬',tt('ประโยค','Phrases')],['#sos','🆘',tt('ฉุกเฉิน','SOS')],['#split','🍜',tt('หารบิล','Split bill')],['#stores','🏬',tt('เช็กร้าน','Stores')],['t-rate','💱',tt('แปลงเงิน','Currency')],['t-5k','🧮',tt('เช็ก ¥5,000','¥5,000 check')],['t-cus','🇹🇭',tt('โควตาเข้าไทย','Thai customs')],['t-size','👟',tt('ไซซ์','Sizes')],['t-ap','✈️',tt('จุดคืนภาษี','Refund spots')],['t-pack','🧳',tt('จัดกระเป๋า','Packing')]].map(x=>x[0][0]=='#'?`<a href="${x[0]}"><span>${x[1]}</span>${x[2]}</a>`:`<button data-go="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join('');
  $('#tg').innerHTML=[`<a class="card wide" href="#split" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--gold)"><span style="font-size:38px">🍜</span><span><b style="font-size:20px;display:block">${tt('หารบิลกับเพื่อน','Split bills with friends')}</b><span class="mute">${tt('ถ่ายใบเสร็จร้านอาหาร แยกว่าใครกินอะไร แล้วสรุปว่าใครต้องโอนให้ใคร','Snap a restaurant receipt, split dishes, see who owes whom')}</span></span><span class="btn p">${tt('เปิด','Open')}</span></a>`,
  card('t-rate','¥','#d7263d',tt('แปลงค่าเงิน เยน ⇄ บาท','Yen ⇄ Baht'),`<div class="big" id="r-v"></div><span class="mute" id="r-d"></span>
   <div class="cv"><input id="r-y" type="number" inputmode="decimal" placeholder="¥" aria-label="yen"><span>⇄</span><input id="r-b" type="number" inputmode="decimal" placeholder="฿" aria-label="baht"></div>
@@ -849,7 +863,7 @@ function renderTools(){
 }
 function renderRate(){if(!$('#r-v'))return;$('#r-v').textContent=`¥100 = ฿${(rate()*100).toFixed(2)}`;$('#r-d').textContent=RATE&&RATE.d?tt('ข้อมูลวันที่ ','Rate date ')+RATE.d:tt('ยังโหลดเรตไม่ได้ ใช้ค่าประมาณ','Rate not loaded — using an estimate');
  const y=$('#r-y');if(y&&y.value)$('#r-b').value=(+y.value*rate()).toFixed(2);renderCus();if($('#cov').classList.contains('on'))cRender()}
-function tick(){const f=tz=>new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'});if($('#ck-th')){$('#ck-th').textContent=f('Asia/Bangkok');$('#ck-jp').textContent=f('Asia/Tokyo')}}
+function tick(){if(typeof depCount=='function')depCount();const f=tz=>new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'});if($('#ck-th')){$('#ck-th').textContent=f('Asia/Bangkok');$('#ck-jp').textContent=f('Asia/Tokyo')}}
 setInterval(tick,20000);
 function render5k(){const inc=$('#k-inc').checked;let ex=0,ref=0;
  $('#k-l').innerHTML=CHK.map((c,i)=>{const e=inc?c.p*100/(100+c.r):c.p;ex+=e;ref+=e*c.r/100;return `<div class="li"><span></span><span>${fmtY(c.p)} <small class="mute">${c.r}%</small></span><span class="mute">${fmtB(thb(c.p))}</span><button class="x" data-i="${i}" aria-label="remove">✕</button></div>`}).join('');
@@ -993,7 +1007,10 @@ const PREF=[['hokkaido','ฮอกไกโด','Hokkaido','北海道','札幌',
  ['tottori','ทตโตริ','Tottori','鳥取県','鳥取市',35.50,134.24,'fuk'],['shimane','ชิมาเนะ','Shimane','島根県','松江市',35.47,133.05,'fuk'],['okayama','โอคายามะ','Okayama','岡山県','岡山市',34.66,133.93,'fuk'],['hiroshima','ฮิโรชิม่า','Hiroshima','広島県','広島市',34.40,132.46,'fuk'],['yamaguchi','ยามางุจิ','Yamaguchi','山口県','山口市',34.19,131.47,'fuk'],
  ['tokushima','โทกุชิมะ','Tokushima','徳島県','徳島市',34.07,134.56,'osa'],['kagawa','คางาวะ','Kagawa','香川県','高松市',34.34,134.04,'osa'],['ehime','เอฮิเมะ','Ehime','愛媛県','松山市',33.84,132.77,'osa'],['kochi','โคจิ','Kochi','高知県','高知市',33.56,133.53,'osa'],
  ['fukuoka','ฟุกุโอกะ','Fukuoka','福岡県','福岡市',33.61,130.42,'fuk'],['saga','ซากะ','Saga','佐賀県','佐賀市',33.25,130.30,'fuk'],['nagasaki','นางาซากิ','Nagasaki','長崎県','長崎市',32.74,129.87,'fuk'],['kumamoto','คุมาโมโตะ','Kumamoto','熊本県','熊本市',32.79,130.74,'fuk'],['oita','โออิตะ (เบปปุ)','Oita (Beppu)','大分県','大分市',33.24,131.61,'fuk'],['miyazaki','มิยาซากิ','Miyazaki','宮崎県','宮崎市',31.91,131.42,'fuk'],['kagoshima','คาโกชิมะ','Kagoshima','鹿児島県','鹿児島市',31.56,130.56,'fuk'],['okinawa','โอกินาว่า','Okinawa','沖縄県','那覇市',26.21,127.68,'fuk']];
-const HELPQ=[['🚓','ป้อมตำรวจ','Police box','交番'],['🏥','โรงพยาบาล','Hospital','病院'],['💊','ร้านขายยา','Pharmacy','薬局'],['ℹ️','ศูนย์ข้อมูลนักท่องเที่ยว','Tourist info','観光案内所'],['🛂','ตรวจคนเข้าเมือง','Immigration office','出入国在留管理局'],['🏧','ATM (7-Eleven)','ATM (7-Eleven)','セブン銀行 ATM']];
+const HELPG=[['ฉุกเฉิน & สุขภาพ','Emergency & health',[['🚓','ป้อมตำรวจ','Police box','交番'],['🏥','โรงพยาบาล','Hospital','病院'],['🌙','คลินิกกลางคืน','Night / holiday clinic','休日夜間急患センター'],['💊','ร้านขายยา','Pharmacy','ドラッグストア'],['🦷','หมอฟัน','Dentist','歯科'],['🛂','ตรวจคนเข้าเมือง','Immigration office','出入国在留管理局']]],
+ ['เดินทาง','Getting around',[['🚉','สถานีรถไฟ','Train station','駅'],['🚇','สถานีรถไฟใต้ดิน','Subway station','地下鉄 駅'],['🚌','ป้ายรถเมล์','Bus stop','バス停'],['🚍','บัสทางไกล / สนามบิน','Highway / airport bus terminal','バスターミナル'],['🚕','จุดเรียกแท็กซี่','Taxi stand','タクシー乗り場'],['🛄','ล็อกเกอร์ฝากของ','Coin lockers','コインロッカー'],['ℹ️','ศูนย์ข้อมูลนักท่องเที่ยว','Tourist info','観光案内所']]],
+ ['ที่พัก & ของจำเป็น','Stay & everyday needs',[['🏨','โรงแรม','Hotels','ホテル'],['🚻','ห้องน้ำสาธารณะ','Public toilets','公衆トイレ'],['🚰','จุดเติมน้ำดื่มฟรี','Free water refill','給水スポット'],['🏪','ร้านสะดวกซื้อ','Convenience store','コンビニ'],['🏧','ATM (7-Eleven)','ATM (7-Eleven)','セブン銀行 ATM'],['💱','แลกเงิน','Currency exchange','両替所'],['🧺','ร้านซักผ้า','Coin laundry','コインランドリー'],['📶','Wi-Fi ฟรี','Free Wi-Fi','無料Wi-Fi'],['🔌','ร้านไฟฟ้า / ซิม','Electronics / SIM','家電量販店']]]];
+const HELPQ=HELPG.flatMap(g=>g[2]);
 let pfSel=ls.get('tr_pf','');
 function pfHTML(){const p=PREF.find(x=>x[0]==pfSel);
  const near=p?EMB.slice().sort((a,b)=>Math.hypot(a.lat-p[5],a.lng-p[6])-Math.hypot(b.lat-p[5],b.lng-p[6]))[0]:null;
@@ -1005,7 +1022,7 @@ function pfHTML(){const p=PREF.find(x=>x[0]==pfSel);
  ${p?`<div class="tip" style="grid-template-columns:1fr;background:var(--acc2)"><span>🇹🇭 ${own?tt(`สถานทูต/กงสุลไทยที่ดูแล ${p[1]}: <b>${own.th}</b>`,`Thai mission covering ${p[2]}: <b>${own.en}</b>`):tt(`${p[1]} อยู่ใกล้ <b>${near.th}</b> ที่สุด (เรื่องเอกสาร ให้โทรถามว่าพื้นที่นี้ขึ้นกับโตเกียวหรือโอซาก้า)`,`Closest to ${p[2]}: <b>${near.en}</b> (for paperwork, call to check whether Tokyo or Osaka covers this area)`)}</span>
   <button class="btn g" id="pf-emb" data-e="${(own||near).id}" style="min-height:48px;font-size:16px">${ICPH} ${tt('ดูเบอร์โทร / นำทาง','Call / directions')}</button></div>`:''}
  <p class="mute" style="margin:10px 0 6px">${p?tt(`ค้นหาใน ${p[1]} ด้วย Google Maps:`,`Search in ${p[2]} on Google Maps:`):tt('ค้นหารอบตัวคุณด้วย Google Maps:','Search around you on Google Maps:')}</p>
- <div class="emc">${HELPQ.map(h=>`<a class="btn" style="text-decoration:none;min-height:44px" target="_blank" rel="noopener" href="${q(h[3])}">${h[0]} ${tt(h[1],h[2])}</a>`).join('')}</div>
+ ${HELPG.map(g=>`<b class="hgh">${tt(g[0],g[1])}</b><div class="emc hgc">${g[2].map(h=>`<a class="btn" style="text-decoration:none;min-height:44px" target="_blank" rel="noopener" href="${q(h[3])}">${h[0]} ${tt(h[1],h[2])}</a>`).join('')}</div>`).join('')}
  <span class="mute" style="font-size:14px">${tt('Google Maps จะแสดงสถานที่จริงพร้อมเวลาเปิดและเส้นทาง ฉุกเฉินโทร 110 / 119 ได้ทุกที่','Google Maps shows real places with hours and directions. In an emergency call 110 / 119 anywhere.')}</span>`}
 function bindPF(){const s=$('#pf-s');if(!s)return;s.onchange=()=>{pfSel=s.value;ls.set('tr_pf',pfSel);$('#pf-box').innerHTML=pfHTML();bindPF()};
  const b=$('#pf-emb');if(b)b.onclick=()=>{embSel=b.dataset.e;ls.set('tr_emb',embSel);embMsg='';renderSOS();$('#sos-box .emc').scrollIntoView({behavior:'smooth',block:'center'})}}
@@ -1212,6 +1229,49 @@ function passesHTML(){return `<h2 style="margin-top:28px">${tt('บัตรท�
  <p class="mute" style="font-size:14px;margin:10px 0 0">${ps.src?`${tt('ข้อมูลจาก','Source:')} <a href="${ps.src[0]}" target="_blank" rel="noopener">${tt(ps.src[1],ps.src[2])}</a> · `:tt('ข้อมูลจากร้านขายบัตรหลายเจ้า ยังไม่ได้ยืนยันกับเว็บทางการ · ','From several resellers, not confirmed with an official site · ')}${tt('ตรวจเมื่อ ','checked ')}${ps.chk} · ${tt('ราคาและเงื่อนไขเปลี่ยนได้ ดูหน้าที่ขายก่อนซื้อ','prices and terms change — check before buying')}</p></details>`).join('')}`}
 const ICPH='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>';
 const ICNAV='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+
+const CKI=['🧾','🛂','🛍️','⏰','🟢','🧳','💴'];
+let FL=ls.get('tr_flight',{dt:'',ap:''});
+const AP=[['nrt','นาริตะ (โตเกียว)','Narita (Tokyo)','成田空港',[['🚄','Narita Express (N\'EX) จากสถานีโตเกียว/ชินจูกุ ประมาณ 1 ชม.–1.5 ชม.','Narita Express from Tokyo/Shinjuku, about 1–1.5 h'],['🚅','Keisei Skyliner จากอุเอโนะ / นิปโปริ ประมาณ 40–45 นาที','Keisei Skyliner from Ueno/Nippori, about 40–45 min'],['🚌','รถบัสลีมูซีน / บัสราคาถูกจากสถานีโตเกียว ประมาณ 1 ชม.+ (รถติดได้)','Limousine or low-cost bus from Tokyo Stn, about 1 h+ (traffic)']],'อยู่ไกลเมือง เผื่อเวลาเดินทางอย่างน้อย 1.5 ชม. ดูให้ดีว่าสายการบินอยู่ Terminal 1, 2 หรือ 3','Far from the city — allow 1.5 h+. Check whether your airline uses Terminal 1, 2 or 3'],
+ ['hnd','ฮาเนดะ (โตเกียว)','Haneda (Tokyo)','羽田空港',[['🚆','Keikyu Line จากชินางาวะ ประมาณ 15–20 นาที','Keikyu Line from Shinagawa, about 15–20 min'],['🚝','Tokyo Monorail จากฮามามัตสึโจ ประมาณ 15–20 นาที','Tokyo Monorail from Hamamatsucho, about 15–20 min'],['🚌','รถบัสลีมูซีนจากชินจูกุ / โรงแรมใหญ่','Limousine bus from Shinjuku / major hotels']],'เที่ยวบินต่างประเทศส่วนใหญ่อยู่ Terminal 3 (บางสายอยู่ Terminal 2) ลงสถานีให้ถูก','Most international flights use Terminal 3 (some Terminal 2) — get off at the right station'],
+ ['kix','คันไซ (โอซาก้า)','Kansai (Osaka)','関西国際空港',[['🚅','Nankai rapi:t จากนัมบะ ประมาณ 40 นาที','Nankai rapi:t from Namba, about 40 min'],['🚄','JR Haruka จากชินโอซาก้า ประมาณ 50 นาที / จากเกียวโต ประมาณ 75 นาที','JR Haruka from Shin-Osaka about 50 min / Kyoto about 75 min'],['🚌','รถบัสลีมูซีนจากอุเมดะ / เกียวโต / โกเบ','Limousine bus from Umeda / Kyoto / Kobe']],'มี Terminal 1 และ Terminal 2 (สายการบินราคาประหยัดบางสาย) Terminal 2 ต้องนั่งรถบัสฟรีต่อจาก Terminal 1','Terminal 1, plus Terminal 2 for some low-cost airlines — reach T2 by free shuttle bus from T1'],
+ ['ngo','เซ็นแทรร์ (นาโกย่า)','Chubu Centrair (Nagoya)','中部国際空港',[['🚅','Meitetsu μSKY จากสถานีเมเท็ตสึนาโกย่า ประมาณ 30 นาที','Meitetsu μSKY from Meitetsu Nagoya, about 30 min']],'',''],
+ ['fuk','ฟุกุโอกะ','Fukuoka','福岡空港 国際線ターミナル',[['🚌','รถบัสจากฮากาตะตรงไปอาคารผู้โดยสารระหว่างประเทศ ประมาณ 15–20 นาที','Bus from Hakata straight to the International Terminal, about 15–20 min'],['🚇','รถไฟใต้ดินไปสถานีสนามบิน (อาคารในประเทศ) แล้วต่อรถบัสฟรีไปอาคารระหว่างประเทศ','Subway to Fukuoka Airport (domestic), then free shuttle bus to International']],'สถานีรถไฟใต้ดินอยู่ฝั่งในประเทศ ต้องต่อรถบัสฟรีอีกต่อ เผื่อเวลา 15 นาที','The subway stops at the domestic side; allow 15 min for the free shuttle'],
+ ['cts','ชิโตเสะ (ซัปโปโร)','New Chitose (Sapporo)','新千歳空港',[['🚆','JR Rapid Airport จากสถานีซัปโปโร ประมาณ 40 นาที','JR Rapid Airport from Sapporo Stn, about 40 min']],'หน้าหนาวหิมะตกหนักรถไฟอาจล่าช้า ควรออกเร็วขึ้น','In winter, snow can delay trains — leave early'],
+ ['oka','นาฮะ (โอกินาว่า)','Naha (Okinawa)','那覇空港',[['🚝','โมโนเรล Yui Rail ถึงสถานีสนามบินนาฮะ','Yui Rail monorail to Naha Airport Stn']],'','']];
+function depProg(){const el=$('#dp-prog');if(!el)return;const n=d('ck').length,k=d('ck').filter((_,i)=>CK[i]).length;el.innerHTML=`<h3 style="margin:0 0 8px">✅ ${tt('เช็กลิสต์ของคุณ (กดติ๊กได้)','Your checklist (tap to tick)')}</h3><div class="dpp"><b>${tt('ทำแล้ว','Done')} ${k}/${n}</b><div class="bar"><i style="width:${Math.round(k/n*100)}%"></i></div>${k==n?`<span>🎉 ${tt('ครบแล้ว เดินทางปลอดภัย!','All done — have a safe flight!')}</span>`:''}</div>`}
+function depCount(){const el=$('#dp-cd');if(!el)return;if(!FL.dt){el.innerHTML='';return}
+ const t=new Date(FL.dt+':00+09:00').getTime(),ms=t-Date.now();if(isNaN(t)){el.innerHTML='';return}
+ if(ms<0){el.innerHTML=`<span class="mute">${tt('เที่ยวบินนี้ผ่านไปแล้ว','This flight has passed')}</span>`;return}
+ const dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+ const at=new Date(t-3*36e5-30*6e4),f=x=>x.toLocaleString(tt('th-TH','en-GB'),{timeZone:'Asia/Tokyo',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ el.innerHTML=`<div class="dpc"><div><b>${dd}</b><small>${tt('วัน','days')}</small></div><div><b>${hh}</b><small>${tt('ชม.','hrs')}</small></div><div><b>${mm}</b><small>${tt('นาที','min')}</small></div></div>
+ <div class="tip" style="grid-template-columns:1fr;margin-top:10px"><span>🛫 ${tt('ควรถึงสนามบินภายใน','Be at the airport by')} <b>${f(at)}</b> ${tt('(เวลาญี่ปุ่น) — 3 ชม. ก่อนบิน + 30 นาทีสำหรับขั้นตอนคืนภาษี','(Japan time) — 3 h before take-off + 30 min for the tax-refund step')}</span></div>`}
+function renderDep(){const top=$('#dp-top');if(!top)return;const a=AP.find(x=>x[0]==FL.ap);
+ const todo=R.filter(r=>r.st<1),near=R.filter(r=>r.st<3&&days(r.date)>=0&&days(r.date)<=14);
+ top.innerHTML=`<div class="card dpf"><div class="dph">${DEP_SVG}<div><h3 style="margin:0">${tt('เที่ยวบินกลับของคุณ','Your flight home')}</h3><span class="mute">${tt('ใส่วันเวลาบิน เว็บจะนับถอยหลังและบอกเวลาที่ควรถึงสนามบิน','Add your flight time to get a countdown and when to reach the airport')}</span></div></div>
+ <div class="row2"><div><label for="dp-dt">${tt('วันและเวลาบิน (เวลาญี่ปุ่น)','Flight date & time (Japan time)')}</label><input id="dp-dt" type="datetime-local" value="${esc(FL.dt)}"></div>
+ <div><label for="dp-ap">${tt('บินออกจากสนามบิน','Departing from')}</label><select id="dp-ap"><option value="">— ${tt('เลือกสนามบิน','Choose airport')} —</option>${AP.map(x=>`<option value="${x[0]}" ${x[0]==FL.ap?'selected':''}>✈️ ${tt(x[1],x[2])}</option>`).join('')}</select></div></div>
+ <div id="dp-cd"></div>
+ ${R.length?`<a class="dps ${todo.length?'w':''}" href="#receipts"><span>${todo.length?'⚠️':'✅'}</span><span><b>${todo.length?tt(`ใบเสร็จยังไม่ลงทะเบียน ${todo.length} ใบ`,`${todo.length} receipt(s) not registered yet`):tt(`ลงทะเบียนครบทั้ง ${R.length} ใบแล้ว`,`All ${R.length} receipts registered`)}</b><small>${near.length?tt(`มี ${near.length} ใบใกล้ครบ 90 วัน`,`${near.length} close to the 90-day limit`):tt('กดเพื่อดูหน้าใบเสร็จ','Tap to open Receipts')}</small></span><span>›</span></a>`:''}</div>
+ ${a?`<div class="card" style="margin-top:12px"><h3 style="display:flex;gap:8px;align-items:center">🚆 ${tt('ไปสนามบิน'+a[1],'Getting to '+a[2])}</h3>
+ <div class="pst" style="margin-top:6px">${a[4].map(x=>`<div><span>${x[0]}</span><p>${tt(x[1],x[2])}</p></div>`).join('')}</div>
+ ${a[5]?`<div class="tip" style="grid-template-columns:1fr;margin-top:10px"><span>💡 ${tt(a[5],a[6])}</span></div>`:''}
+ <div class="two" style="margin-top:10px"><a class="btn p" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(a[3])}">${ICNAV} ${tt('นำทางไปสนามบิน','Directions')}</a><a class="btn" style="text-decoration:none" href="#weather">🌤️ ${tt('ดูอากาศวันบิน','Check weather')}</a></div>
+ <span class="mute" style="font-size:14px;display:block;margin-top:8px">${tt('เวลาเดินทางเป็นค่าประมาณ ตรวจตารางรถจริงใน Google Maps อีกครั้ง','Travel times are approximate — check real timetables in Google Maps')}</span></div>`:''}
+ <h3 style="margin:22px 0 10px;display:flex;gap:8px;align-items:center">📋 ${tt('ที่สนามบิน ทำตามลำดับนี้','At the airport, in this order')}</h3>
+ <div class="dfl">${[['🛂',tt('ตู้คืนภาษี','Tax-free kiosk')],['🧳',tt('เช็กอิน','Check in')],['🛡️',tt('ตรวจกระเป๋า','Security')],['🛃',tt('ตม.','Passport')],['✈️',tt('ขึ้นเครื่อง','Board')]].map((x,i)=>`<div><span>${x[0]}</span><small>${i+1}. ${x[1]}</small></div>`).join('<i>›</i>')}</div>`;
+ const more=$('#dp-more');if(more)more.innerHTML=`<h3 style="margin:26px 0 10px">🎒 ${tt('ก่อนออกจากญี่ปุ่น อย่าลืม','Before you leave Japan')}</h3><div class="dtg">${DTIPS.map(x=>`<div class="card"><span class="dti">${x[0]}</span><b>${tt(x[1],x[2])}</b><span class="mute">${tt(x[3],x[4])}</span>${x[5]?`<a href="${x[5]}" style="font-size:15px">${tt(x[6],x[7])} ›</a>`:''}</div>`).join('')}</div>`;
+ const dt=$('#dp-dt');dt.onchange=()=>{FL.dt=dt.value;ls.set('tr_flight',FL);depCount()};
+ const ap=$('#dp-ap');ap.onchange=()=>{FL.ap=ap.value;ls.set('tr_flight',FL);renderDep()};
+ depCount();depProg()}
+const DTIPS=[['🔋','แบตสำรองต้องอยู่ในกระเป๋าถือ','Power banks: carry-on only','ห้ามใส่กระเป๋าโหลดเด็ดขาด สายการบินส่วนใหญ่ห้ามชาร์จบนเครื่อง','Never in checked bags; most airlines ban charging them on board'],
+ ['🧴','ของเหลวในกระเป๋าถือไม่เกิน 100 มล./ขวด','Liquids in carry-on: max 100 ml each','สาเก ซอส เครื่องสำอางขวดใหญ่ ให้ใส่กระเป๋าโหลด ห่อกันแตกให้ดี','Put sake, sauces and big cosmetics in checked bags, well wrapped'],
+ ['🚃','เงินในบัตร IC ที่เหลือ','Leftover IC card money','ใช้จ่ายที่ร้านสะดวกซื้อหรือตู้กดน้ำให้หมด Welcome Suica ขอคืนเงินไม่ได้','Spend it at convenience stores or vending machines — Welcome Suica can’t be refunded'],
+ ['🪙','เหรียญเยนที่เหลือ','Leftover yen coins','ร้านแลกเงินในไทยไม่รับเหรียญ ใช้ให้หมดที่สนามบินก่อนขึ้นเครื่อง','Thai exchange shops don’t take coins — spend them at the airport'],
+ ['🇹🇭','โควตาของเข้าไทย','Thai customs allowance','ของรวมเกิน 20,000 บาท หรือเหล้าเกิน 1 ลิตร ต้องสำแดงที่ช่องแดง','Over 20,000 baht in goods or 1 L of alcohol must be declared (red channel)','#tools','เช็กโควตา','Check allowance'],
+ ['📸','เก็บหลักฐานคืนภาษี','Keep refund proof','แคปหน้าจอผลจากตู้ศุลกากรและอีเมลยืนยันของบริษัทคืนภาษีไว้ เผื่อเงินไม่เข้า','Screenshot the kiosk result and the refund company’s email in case the money doesn’t arrive']];
+const DEP_SVG='<svg viewBox="0 0 80 80" style="width:64px;flex:none" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="var(--acc2)"/><rect x="14" y="44" width="52" height="20" rx="3" fill="#9db2ff"/><rect x="18" y="48" width="8" height="8" rx="1" fill="#fff"/><rect x="30" y="48" width="8" height="8" rx="1" fill="#fff"/><rect x="42" y="48" width="8" height="8" rx="1" fill="#fff"/><rect x="54" y="48" width="8" height="8" rx="1" fill="#fff"/><path d="M12 30l40-12 6 3-16 8 10 9-4 2-12-6-12 4-4-2z" fill="#1f3a8a"/><circle cx="62" cy="18" r="6" fill="#d7263d"/></svg>';
 function renderSOS(){const box=$('#sos-box');if(!box)return;const e=EMB.find(x=>x.id==embSel)||EMB[0];
  const dir='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.q);
  box.innerHTML=`<h2>${tt('ฉุกเฉิน & สถานทูตไทย','Emergency & Thai embassy')}</h2>
