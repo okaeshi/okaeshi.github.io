@@ -12,6 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Okaeshi">
 <meta name="theme-color" content="#1f3a8a">
+<script>try{var t=JSON.parse(localStorage.getItem('tr_theme'));if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="description" content="รวมเว็บคืนภาษีญี่ปุ่นทุกเจ้าไว้ในที่เดียว ถ่ายรูปใบเสร็จ แล้วรู้เลยว่าต้องไปคืนภาษีที่เว็บไหน">
 <meta property="og:title" content="Okaeshi · รวมเว็บคืนภาษีญี่ปุ่นไว้ในที่เดียว">
 <meta property="og:description" content="ถ่ายรูปใบเสร็จ แล้วรู้เลยว่าต้องคืนภาษีที่เว็บไหน ฟีเจอร์หลักใช้ฟรี">
@@ -57,14 +58,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hd{display:flex;gap:8px;align-items:center}
 .sup{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:99px;background:var(--warm);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .sup svg{width:16px;height:16px;fill:#fff}
-.sosb{display:inline-grid;place-items:center;min-height:38px;min-width:38px;padding:0 8px;border-radius:99px;background:#fff;border:2px solid #b3261e;color:#b3261e;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.5px}
-@media(max-width:380px){.sup span{display:none}.sup{padding:0 11px}}
+.sosb{display:inline-grid;place-items:center;min-height:38px;min-width:38px;padding:0 8px;border-radius:99px;background:var(--bg);border:2px solid #b3261e;color:#b3261e;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.5px}
+@media(max-width:430px){.logo>span{display:none}.hd{gap:6px}}@media(max-width:340px){.sup span{display:none}.sup{padding:0 11px}}
 .lang{min-height:38px;padding:0 10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;cursor:pointer;font-size:14px}
 @media(max-width:420px){.logo .mute{display:none}}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#home"><i>返</i><span>Okaeshi <span class="mute" style="font-weight:500" data-t="tag">คืนภาษีญี่ปุ่น</span></span></a>
-<div class="hd"><a class="sosb" href="#sos" aria-label="SOS emergency">SOS</a><a class="sup" href="#about"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span data-t="supb">สนับสนุน</span></a><a class="lang" href="#help" aria-label="Guide" style="display:inline-grid;place-items:center;text-decoration:none;width:38px;padding:0">?</a><button class="lang" id="lang">EN</button></div>
+<div class="hd"><a class="sosb" href="#sos" aria-label="SOS emergency">SOS</a><a class="sup" href="#about"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span data-t="supb">สนับสนุน</span></a><a class="lang" href="#help" aria-label="Guide" style="display:inline-grid;place-items:center;text-decoration:none;width:38px;padding:0">?</a><button class="lang" id="theme" aria-label="Dark / light mode" style="width:38px;padding:0">🌙</button><button class="lang" id="lang">EN</button></div>
 </div></header>
 <div class="wrap"><div class="adslot" data-slot="top"></div></div>
 
@@ -647,7 +648,7 @@ function lang(){
  $('#ratet').innerHTML=`<tr><th>${d('cat')}</th><th>${d('rt')}</th><th>${d('ex')}</th></tr>`+CATS.map(c=>`<tr><td>${esc(cn(c))}</td><td>${c[1]}%</td><td>¥${back(10000,c[0]).toLocaleString()}</td></tr>`).join('');
  $('#chainlist').innerHTML=CH.map(c=>`<option value="${esc(chName(c))}">${esc(c[1])}</option>`).join('');
  $('#f-store').placeholder=d('typ');
- route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof renderSOS=='function')renderSOS();if(typeof renderInstall=='function'){renderInstall();renderBackup()}if(typeof renderAds=='function')renderAds();
+ route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof paintTheme=='function')paintTheme();if(typeof renderSOS=='function')renderSOS();if(typeof renderInstall=='function'){renderInstall();renderBackup()}if(typeof renderAds=='function')renderAds();
 }
 function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v!='help'&&v!='split'&&v!='sos'&&!TABS.some(t=>t[0]==v))v='home';
  $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='sos'&&typeof renderSOS=='function')renderSOS();if(v=='tools'&&typeof renderCus=='function')renderCus();$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||((v=='split'||v=='sos')&&a.dataset.v=='tools')));window.scrollTo(0,0)}
@@ -1132,6 +1133,10 @@ $('#bed').onsubmit=async e=>{e.preventDefault();if(!bed)return;const rec={id:bed
  if(!saveSP()){rec.thumb='';saveSP()}closeBill();renderSplit()};
 $('#b-del').onclick=()=>{if(!bed)return;if(!bDel){bDel=true;$('#b-del').textContent=tt('กดอีกครั้งเพื่อยืนยัน','Tap again to confirm');return}SP.bills=SP.bills.filter(x=>x.id!=bed.id);idb.del('bill-'+bed.id);saveSP();closeBill();renderSplit()};
 
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function paintTheme(){const dk=isDark();$('#theme').textContent=dk?'☀️':'🌙';$('#theme').title=dk?tt('โหมดสว่าง','Light mode'):tt('โหมดมืด','Dark mode');document.querySelector('meta[name=theme-color]').content=dk?'#0e1424':'#1f3a8a'}
+$('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;ls.set('tr_theme',t);paintTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);
 $('#lang').onclick=()=>{L=L=='th'?'en':'th';ls.set('tr_lang',L);lang()};
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key=='Escape'){$('#lb').classList.remove('on');if(ed)closeEd();if(bed)closeBill()}});
