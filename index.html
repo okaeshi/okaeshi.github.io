@@ -6,6 +6,11 @@
 <title>Okaeshi</title>
 <meta name="claude:search" content="Okaeshi is a free mobile web tool for travelers claiming Japan's consumption tax refund under the 2026 refund method. It gathers every refund operator's site in one place, reads the receipt QR and header to identify the store and operator, and keeps receipts by category with refund estimates until departure. Includes a guide, FAQ, suggestion box, community store directory, airport checklist and an about-and-support page. Thai and English.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Okaeshi">
 <meta name="theme-color" content="#1f3a8a">
 <meta name="description" content="รวมเว็บคืนภาษีญี่ปุ่นทุกเจ้าไว้ในที่เดียว ถ่ายรูปใบเสร็จ แล้วรู้เลยว่าต้องไปคืนภาษีที่เว็บไหน">
 <meta property="og:title" content="Okaeshi · รวมเว็บคืนภาษีญี่ปุ่นไว้ในที่เดียว">
@@ -52,12 +57,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hd{display:flex;gap:8px;align-items:center}
 .sup{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:99px;background:var(--warm);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .sup svg{width:16px;height:16px;fill:#fff}
+.sosb{display:inline-grid;place-items:center;min-height:38px;min-width:38px;padding:0 8px;border-radius:99px;background:#fff;border:2px solid #b3261e;color:#b3261e;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.5px}
+@media(max-width:380px){.sup span{display:none}.sup{padding:0 11px}}
 .lang{min-height:38px;padding:0 10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;cursor:pointer;font-size:14px}
 @media(max-width:420px){.logo .mute{display:none}}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#home"><i>返</i><span>Okaeshi <span class="mute" style="font-weight:500" data-t="tag">คืนภาษีญี่ปุ่น</span></span></a>
-<div class="hd"><a class="sup" href="#about"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span data-t="supb">สนับสนุน</span></a><a class="lang" href="#help" aria-label="Guide" style="display:inline-grid;place-items:center;text-decoration:none;width:38px;padding:0">?</a><button class="lang" id="lang">EN</button></div>
+<div class="hd"><a class="sosb" href="#sos" aria-label="SOS emergency">SOS</a><a class="sup" href="#about"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><span data-t="supb">สนับสนุน</span></a><a class="lang" href="#help" aria-label="Guide" style="display:inline-grid;place-items:center;text-decoration:none;width:38px;padding:0">?</a><button class="lang" id="lang">EN</button></div>
 </div></header>
 <div class="wrap"><div class="adslot" data-slot="top"></div></div>
 
@@ -134,6 +141,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <a class="band" href="#split" style="margin-top:14px;text-decoration:none;color:var(--ink)"><div><h3 data-t="sph2">ไปกับเพื่อน? หารบิลร้านอาหารได้ในเว็บเดียว</h3><p data-t="spp2">ถ่ายใบเสร็จ เลือกว่าใครกินจานไหน รวม VAT และ service charge แล้วสรุปว่าใครต้องโอนให้ใครเท่าไหร่</p></div><span class="btn p" data-t="spb2">หารบิล</span></a>
 <div class="not" data-t="not">Okaeshi ไม่ได้คืนภาษีแทนคุณ และไม่เก็บข้อมูลพาสปอร์ต เงินคืนมาจากบริษัทคืนภาษีโดยตรง</div>
 
+<div class="card inst" id="inst" style="margin-top:14px"></div>
 <h2 style="margin-top:44px" data-t="opsh">เว็บคืนภาษีทั้งหมด</h2>
 <p class="mute" data-t="opsn">ร้านเป็นคนเลือกบริษัท เราเลือกเองไม่ได้ สมัครเจ้าเดียวครั้งเดียว ซื้อร้านอื่นที่ใช้เจ้าเดียวกันไม่ต้องสมัครใหม่</p>
 <div class="ops" id="ops"></div>
@@ -175,6 +183,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <div class="seg"><button id="vw-r" aria-pressed="true" data-t="byr">ตามใบเสร็จ</button><button id="vw-c" aria-pressed="false" data-t="byc">ตามหมวดสินค้า</button></div>
 <div class="rl" id="rl"></div>
 <div class="cats" id="cats" hidden></div>
+<div class="card" id="bk" style="margin:16px 0"></div>
 <div class="card rate">
 <h3 data-t="rateh">ทุกหมวดได้เงินคืนเท่ากันไหม</h3>
 <p data-t="ratep">ไม่เท่ากัน เงินที่ได้คืนคือภาษีบริโภคที่จ่ายไปในราคาสินค้า อาหารและเครื่องดื่มที่ไม่มีแอลกอฮอล์เสียภาษี 8% สินค้าอื่นเสีย 10% ยอดที่ได้จริงจะหักค่าธรรมเนียมของแต่ละบริษัทออกอีก</p>
@@ -329,6 +338,13 @@ textarea{resize:vertical}
 .emb{display:grid;gap:10px}.emb .ea{font-size:15px}.emb .ea span{display:block;color:var(--mute)}
 .btn.g{background:#1e8e4e;border-color:#1e8e4e;color:#fff;min-height:58px;font-size:19px;font-weight:600}.emb .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
 .emb .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gd{margin-top:12px}.gd>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}.gd>summary::-webkit-details-marker{display:none}
+.gd>summary svg{width:64px;height:54px}.gd>summary b{font-size:18px;display:block}.gd>summary::after{content:'▾';font-size:20px;color:var(--mute);transition:transform .2s}.gd[open]>summary::after{transform:rotate(180deg)}
+.stp{display:grid;gap:12px;margin-top:14px;counter-reset:st}.stp>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stp svg{width:96px;height:80px}.stp p>b{display:block;font-size:16px;margin-bottom:2px}.stp p>b::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accb);color:#fff;font-size:13px;margin-inline-end:8px;vertical-align:1px}
+.stp span{font-size:15px;color:var(--mute)}.stp .jp{color:var(--ink);font-weight:600}
+.tip{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;background:var(--gold);border-radius:16px;padding:12px;margin-top:12px}.tip svg{width:80px;height:68px}
+.inst{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:center}.inst svg{width:90px;height:110px}
 .tel{display:grid;gap:8px}.tel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
 .tel a b{font-size:20px;color:var(--warm)}.tel a.n b{color:var(--acc);font-size:17px}
 .clk{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.clk div{padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}.clk b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
@@ -631,7 +647,7 @@ function lang(){
  $('#ratet').innerHTML=`<tr><th>${d('cat')}</th><th>${d('rt')}</th><th>${d('ex')}</th></tr>`+CATS.map(c=>`<tr><td>${esc(cn(c))}</td><td>${c[1]}%</td><td>¥${back(10000,c[0]).toLocaleString()}</td></tr>`).join('');
  $('#chainlist').innerHTML=CH.map(c=>`<option value="${esc(chName(c))}">${esc(c[1])}</option>`).join('');
  $('#f-store').placeholder=d('typ');
- route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof renderSOS=='function')renderSOS();if(typeof renderAds=='function')renderAds();
+ route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof renderSOS=='function')renderSOS();if(typeof renderInstall=='function'){renderInstall();renderBackup()}if(typeof renderAds=='function')renderAds();
 }
 function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v!='help'&&v!='split'&&v!='sos'&&!TABS.some(t=>t[0]==v))v='home';
  $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='sos'&&typeof renderSOS=='function')renderSOS();if(v=='tools'&&typeof renderCus=='function')renderCus();$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||((v=='split'||v=='sos')&&a.dataset.v=='tools')));window.scrollTo(0,0)}
@@ -715,12 +731,13 @@ function renderR(){
   ${tot&&tot<5500?`<div class="due w">${d('low')}</div>`:''}
   <div class="due ${n<=14?'w':''}">${n<0?d('over'):d('left').replace('{n}',n)}</div>
   <div class="st">${['reg','cust','paid'].map((k,i)=>`<button data-s="${i+1}" aria-pressed="${r.st>i}">${r.st>i?'✓ ':''}${d(k)}</button>`).join('')}</div>
-  <div class="row">${link?`<a class="btn p" href="${esc(link)}">${d('open')} ↗</a>`:`<span class="mute">${d('noweb')}</span>`}<button class="btn" data-edit>${d('edit')}</button></div></div></div>`}).join('');
+  <div class="row">${link?`<a class="btn p" href="${esc(link)}">${d('open')} ↗</a>`:`<span class="mute">${d('noweb')}</span>`}<button class="btn" data-edit>${d('edit')}</button>${r.date&&n>=0&&r.st<3?`<button class="btn" data-cal aria-label="calendar">📅 ${tt('เตือน','Remind')}</button>`:''}</div></div></div>`}).join('');
 }
 $('#vw-r').onclick=()=>{mode='r';renderR()};$('#vw-c').onclick=()=>{mode='c';renderR()};
 $('#rl').onclick=async e=>{const c=e.target.closest('.r');if(!c)return;const r=R.find(x=>x.id==c.dataset.id);if(!r)return;
  if(e.target.closest('[data-zoom]')){lightbox((await idb.get(r.id))||r.thumb);return}
  if(e.target.closest('[data-edit]')){openEd(r);return}
+ if(e.target.closest('[data-cal]')){saveICS([r]);return}
  const b=e.target.closest('[data-s]');if(b){const s=+b.dataset.s;r.st=r.st>=s?s-1:s;saveR();renderR()}};
 $('#ck').onchange=e=>{const i=e.target.dataset.i;if(i!=null){CK[i]=e.target.checked;ls.set('tr_ck',CK)}};
 
@@ -876,8 +893,8 @@ loadRate();
    {slot:'home', img:'ads/shop.jpg', href:'https://example.com', alt:'Shop name', until:'2027-03-31'}
    slot = top (under the header, every page) | bottom (above the footer, every page) ; until = last day to show (optional) */
 const ADS=[];
-const AD_MAIL='Okaeshi.contact@hotmail.com';
-const AD_READY=false; // set true once the contact email account exists
+const AD_MAIL='okaeshi.taxrefund@hotmail.com';
+const AD_READY=true; // set true once the contact email account exists
 function renderAds(){$$('.adslot').forEach(el=>{const sl=el.dataset.slot,t=today();
  const a=ADS.find(x=>x.slot==sl&&(!x.until||x.until>=t)&&/^(https:\/\/|ads\/)/.test(x.img||'')&&/^https:\/\//.test(x.href||''));
  if(!a&&(sl=='top'||!AD_READY)){el.innerHTML='';return}
@@ -895,6 +912,53 @@ const EMB=[
  {id:'fuk',th:'สถานกงสุลใหญ่ ณ นครฟุกุโอกะ',en:'Royal Thai Consulate-General, Fukuoka',cth:'ฟุกุโอกะ',cen:'Fukuoka',tel:'+81927399088',tels:'092-739-9088',
   jp:'〒810-0001 福岡県福岡市中央区天神4-1-37 第一明星ビル2階',ad:'Dai Ichi Myojo Bldg. 2F, 4-1-37 Tenjin, Chuo-ku, Fukuoka 810-0001',near:'ย่านเท็นจิน ใกล้สถานี Tenjin (รถไฟใต้ดิน)',neare:'Tenjin area, near Tenjin Station (subway)',q:'福岡県福岡市中央区天神4-1-37 タイ王国総領事館',lat:33.5950,lng:130.4003,web:'https://fukuoka.thaiembassy.org/th/'}];
 let embSel=ls.get('tr_emb','tyo'),embMsg='';
+
+const ILL={
+ search:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><rect x="16" y="36" width="40" height="30" rx="7" fill="#e2552b"/><path d="M27 36v-5a9 9 0 0118 0v5" stroke="#6b3e2e" stroke-width="3.5" fill="none"/><circle cx="29" cy="50" r="2" fill="#141a2b"/><circle cx="43" cy="50" r="2" fill="#141a2b"/><path d="M31 58q5-4 10 0" stroke="#141a2b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="64" cy="34" r="13" fill="#fff" stroke="#1f3a8a" stroke-width="4.5"/><path d="M73 44l9 9" stroke="#1f3a8a" stroke-width="6" stroke-linecap="round"/><text x="64" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#d7263d" font-family="sans-serif">?</text></svg>`,
+ koban:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><path d="M18 34 L48 18 L78 34Z" fill="#1f3a8a"/><circle cx="48" cy="14" r="6" fill="#d7263d"/><circle cx="48" cy="14" r="10" fill="#d7263d" opacity=".25"/><rect x="24" y="34" width="48" height="34" fill="#fff" stroke="#1f3a8a" stroke-width="3"/><rect x="31" y="38" width="34" height="11" rx="2" fill="#1f3a8a"/><text x="48" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="sans-serif">交番</text><rect x="41" y="52" width="14" height="16" rx="2" fill="#9db2ff"/><circle cx="50" cy="61" r="1.3" fill="#1f3a8a"/></svg>`,
+ call:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><rect x="30" y="12" width="32" height="58" rx="7" fill="#141a2b"/><rect x="34" y="18" width="24" height="44" rx="3" fill="#fff"/><circle cx="46" cy="66" r="2" fill="#fff"/><circle cx="41" cy="36" r="1.8" fill="#141a2b"/><circle cx="51" cy="36" r="1.8" fill="#141a2b"/><path d="M42 43q4 4 8 0" stroke="#141a2b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="70" cy="24" r="13" fill="#1e8e4e"/><path d="M64 19h3.5l1.6 4-2 1.2a8 8 0 003.6 3.6l1.2-2 4 1.6V31a1.6 1.6 0 01-1.6 1.6A12 12 0 0162.4 20.6 1.6 1.6 0 0164 19z" fill="#fff"/></svg>`,
+ embassy:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><path d="M60 8v22" stroke="#6b3e2e" stroke-width="2"/><g transform="translate(61 8)"><rect width="22" height="2.4" fill="#d7263d"/><rect y="2.4" width="22" height="2.4" fill="#fff"/><rect y="4.8" width="22" height="4.8" fill="#1f3a8a"/><rect y="9.6" width="22" height="2.4" fill="#fff"/><rect y="12" width="22" height="2.4" fill="#d7263d"/></g><path d="M16 40 L48 26 L80 40Z" fill="#1f3a8a"/><rect x="20" y="40" width="56" height="5" fill="#1f3a8a"/><g fill="#fff" stroke="#1f3a8a" stroke-width="2"><rect x="24" y="45" width="7" height="20"/><rect x="37" y="45" width="7" height="20"/><rect x="52" y="45" width="7" height="20"/><rect x="65" y="45" width="7" height="20"/></g><rect x="16" y="65" width="64" height="6" rx="2" fill="#1f3a8a"/></svg>`,
+ stamp:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><rect x="14" y="24" width="38" height="48" rx="4" fill="#7a1f2b"/><circle cx="33" cy="42" r="8" fill="none" stroke="#e7c35a" stroke-width="2"/><rect x="22" y="56" width="22" height="3" rx="1.5" fill="#e7c35a"/><g transform="rotate(-12 64 46)"><rect x="50" y="52" width="30" height="16" rx="3" fill="none" stroke="#d7263d" stroke-width="2.5"/><text x="65" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#d7263d" font-family="sans-serif">上陸</text></g><rect x="58" y="10" width="14" height="18" rx="5" fill="#e2552b"/><rect x="54" y="28" width="22" height="9" rx="3" fill="#141a2b"/><path d="M66 40v6" stroke="#141a2b" stroke-width="2" stroke-dasharray="2 2"/></svg>`,
+ plane:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><path d="M14 58q34-26 70-6" stroke="#9db2ff" stroke-width="2.5" fill="none" stroke-dasharray="4 4"/><g transform="translate(50 32) rotate(-18)"><path d="M-22 0 Q-22 -5 -16 -5 H18 Q26 -5 26 0 Q26 5 18 5 H-16 Q-22 5 -22 0Z" fill="#fff" stroke="#1f3a8a" stroke-width="2.5"/><path d="M-2 -4 L-10 -18 H-4 L8 -4Z M-2 4 L-10 18 H-4 L8 4Z M-18 -4 L-22 -12 H-17 L-12 -4Z" fill="#1f3a8a"/><circle cx="16" cy="-1" r="1.5" fill="#1f3a8a"/><circle cx="10" cy="-1" r="1.5" fill="#1f3a8a"/></g><path d="M74 62c-3-3-8 0-5 4l5 4 5-4c3-4-2-7-5-4z" fill="#d7263d"/></svg>`,
+ train:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><rect x="24" y="14" width="48" height="48" rx="12" fill="#1e8e4e"/><rect x="30" y="22" width="36" height="16" rx="4" fill="#fff"/><circle cx="41" cy="30" r="1.8" fill="#141a2b"/><circle cx="55" cy="30" r="1.8" fill="#141a2b"/><path d="M44 34q4 3 8 0" stroke="#141a2b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="34" cy="50" r="4" fill="#fff6d8"/><circle cx="62" cy="50" r="4" fill="#fff6d8"/><path d="M32 62 L26 72 M64 62 L70 72" stroke="#141a2b" stroke-width="3" stroke-linecap="round"/><rect x="62" y="56" width="18" height="12" rx="3" fill="#e2552b"/><path d="M66 56v-3a5 5 0 0110 0v3" stroke="#6b3e2e" stroke-width="2" fill="none"/></svg>`,
+ shop:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><rect x="20" y="34" width="56" height="34" fill="#fff" stroke="#1f3a8a" stroke-width="2.5"/><path d="M16 22h64l-4 14H20z" fill="#d7263d"/><path d="M28 22l-2 14M40 22l-1 14M56 22l1 14M68 22l2 14" stroke="#fff" stroke-width="3"/><rect x="28" y="44" width="16" height="24" fill="#9db2ff"/><rect x="52" y="44" width="16" height="12" fill="#e8edf9" stroke="#1f3a8a" stroke-width="2"/><text x="60" y="53" text-anchor="middle" font-size="8" fill="#1f3a8a" font-family="sans-serif">?</text></svg>`,
+ doc:`<svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="40" r="38" fill="var(--acc2)"/><rect x="24" y="18" width="48" height="48" rx="12" fill="#fff" stroke="#1f3a8a" stroke-width="2.5"/><path d="M42 30h12v8h8v12h-8v8H42v-8h-8V38h8z" fill="#d7263d"/><circle cx="76" cy="20" r="9" fill="#fff6d8"/><rect x="73" y="10" width="6" height="18" rx="3" fill="#fff" stroke="#e2552b" stroke-width="2"/><circle cx="76" cy="26" r="3" fill="#e2552b"/></svg>`,
+ snap:`<svg viewBox="0 0 96 80" aria-hidden="true"><rect x="10" y="20" width="34" height="46" rx="4" fill="#7a1f2b"/><circle cx="27" cy="38" r="7" fill="none" stroke="#e7c35a" stroke-width="2"/><rect x="18" y="52" width="18" height="3" rx="1.5" fill="#e7c35a"/><rect x="50" y="12" width="34" height="58" rx="7" fill="#141a2b"/><rect x="54" y="18" width="26" height="42" rx="3" fill="#fff"/><rect x="58" y="26" width="12" height="16" rx="2" fill="#7a1f2b"/><path d="M72 30h5M72 35h5M58 46h19M58 51h14" stroke="#c3cbe0" stroke-width="2"/><path d="M44 30l5-4M44 40h6M44 50l5 4" stroke="#e2552b" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ phone:`<svg viewBox="0 0 90 110" aria-hidden="true"><rect x="14" y="4" width="62" height="102" rx="12" fill="#141a2b"/><rect x="19" y="12" width="52" height="84" rx="5" fill="var(--acc2)"/><g transform="translate(25 20)"><rect width="18" height="18" rx="5" fill="#9db2ff"/><rect x="22" width="18" height="18" rx="5" fill="#f6b8c8"/><rect y="24" width="18" height="18" rx="5" fill="#ffd27a"/><rect x="22" y="24" width="18" height="18" rx="5" fill="#1f3a8a"/><text x="31" y="38" text-anchor="middle" font-size="12" fill="#fff" font-family="sans-serif">返</text><rect y="48" width="18" height="18" rx="5" fill="#b7e0c4"/></g><path d="M62 80 l-10 -6 l-6 10" stroke="#d7263d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`};
+const GUIDES=[
+ {id:'pp',ic:'stamp',th:'พาสปอร์ตหาย',en:'Lost passport',sth:'ทำตามทีละขั้น ไม่ต้องตกใจ',sen:'Step by step, no panic',steps:[
+  ['search','ตั้งสติ ค้นอีกรอบ','Stay calm, search again','ย้อนไปถามโรงแรม ร้านล่าสุด หรือสถานีรถไฟที่ใช้ ของหายในญี่ปุ่นมักมีคนเก็บไปส่ง','Ask your hotel, the last shop, or the train station. Lost items in Japan are often handed in.'],
+  ['koban','แจ้งป้อมตำรวจ (交番 โคบัง)','Report at a police box (交番 koban)','บอกว่า <span class="jp" lang="ja">パスポートをなくしました</span> แล้วขอ <strong>เลขรับแจ้งของหาย</strong> หรือใบรับแจ้ง (遺失届 受理番号) เก็บไว้ให้ดี ต้องใช้ทุกขั้นต่อไป','Say <span class="jp" lang="ja">パスポートをなくしました</span> and ask for the loss-report receipt number (遺失届 受理番号). Keep it — every next step needs it.'],
+  ['call','โทรหาสถานทูต / กงสุลที่ใกล้ที่สุด','Call the nearest Thai embassy / consulate','ใช้ปุ่มสีเขียวด้านบน ถามว่าต้องเตรียมเอกสารอะไร และต้องนัดล่วงหน้าไหม','Use the green button above. Ask which documents to bring and whether you need an appointment.'],
+  ['embassy','ไปสถานทูต ทำเล่มใหม่','Go to the embassy for a new passport','เอาใบแจ้งความ บัตรประชาชนไทย (หรือสำเนาพาสปอร์ตเดิม) และรูปถ่าย ถ้าต้องบินกลับก่อนเล่มใหม่เสร็จ ขอ <strong>หนังสือสำคัญประจำตัว (CI)</strong> ใช้เดินทางกลับไทยได้อย่างเดียว','Bring the police report, Thai ID card (or a copy of your old passport) and photos. If you must fly before the new passport is ready, ask for a Certificate of Identity (CI) — valid only for returning to Thailand.'],
+  ['stamp','ไปตรวจคนเข้าเมือง (入管) ก่อนบิน','Visit Immigration (入管) before flying','เล่มใหม่ไม่มีตราเข้าเมืองญี่ปุ่น ให้นำเล่มใหม่ + ใบแจ้งความ ไปขอตรารับรองการเข้าเมือง (上陸許可証印) ที่สำนักงานตรวจคนเข้าเมือง ถามสถานทูตว่าที่ไหนใกล้สุด','Your new passport has no Japan entry stamp. Take it with the police report to an Immigration office and ask for the landing-permission seal (上陸許可証印). The embassy can tell you the nearest office.'],
+  ['plane','บินกลับบ้านได้','Fly home','เผื่อเวลาที่สนามบินมากกว่าปกติ ถ้ามีของ Tax-Free ให้บอกเจ้าหน้าที่ว่าเปลี่ยนพาสปอร์ตแล้ว','Allow extra time at the airport. If you have tax-free goods, tell the staff your passport was replaced.']],
+  tip:['snap','กันไว้ก่อน: ถ่ายรูปหน้าพาสปอร์ตเก็บในมือถือ และพกรูปถ่าย 2 นิ้ว 2 ใบติดกระเป๋า ถ้าหายจะทำเรื่องเร็วขึ้นมาก','Before it happens: photograph your passport page and carry two spare passport photos — it makes everything much faster.'],
+  note:['ขั้นตอนและเอกสารอาจเปลี่ยนได้ โทรถามสถานทูตก่อนเดินทางไปทุกครั้ง','Steps and documents can change — always call the embassy before going.']},
+ {id:'lost',ic:'train',th:'ของหาย / ลืมของ',en:'Lost or forgotten items',sth:'กระเป๋าเงิน มือถือ ของที่ลืมบนรถไฟ',sen:'Wallet, phone, things left on a train',steps:[
+  ['train','ลืมบนรถไฟ / รถบัส','Left on a train or bus','รีบบอกเจ้าหน้าที่สถานี (駅員) บอกสาย เวลา ปลายทาง และตู้ที่นั่ง ยิ่งเร็วยิ่งมีโอกาสเจอ','Tell station staff (駅員) quickly: line, time, direction and which car you were in.'],
+  ['shop','ลืมที่ร้าน / โรงแรม','Left at a shop or hotel','กลับไปถามหรือโทรหาร้าน ใบเสร็จมีเบอร์ร้านอยู่ ใช้ประโยคญี่ปุ่นด้านล่างได้','Go back or phone them — the number is on your receipt. Use the phrases below.'],
+  ['koban','ยังไม่เจอ แจ้งป้อมตำรวจ','Still missing? Report to a koban','ของที่มีคนเก็บได้มักถูกส่งให้ตำรวจ แจ้งของหายไว้และจดเลขรับแจ้ง ถ้าเป็นบัตรเครดิต โทรอายัดบัตรทันที','Found items usually go to the police. File a report and keep the number. For credit cards, call your bank to block them right away.']]}];
+function guideHTML(g){return `<details class="card gd"><summary><span>${ILL[g.ic]}</span><span><b>${tt(g.th,g.en)}</b><span class="mute">${tt(g.sth,g.sen)}</span></span></summary>
+ <div class="stp">${g.steps.map(x=>`<div>${ILL[x[0]]}<p style="margin:0"><b>${tt(x[1],x[2])}</b><span>${tt(x[3],x[4])}</span></p></div>`).join('')}</div>
+ ${g.tip?`<div class="tip">${ILL[g.tip[0]]}<span>💡 ${tt(g.tip[1],g.tip[2])}</span></div>`:''}${g.note?`<p class="mute" style="margin:10px 0 0">${tt(g.note[0],g.note[1])}</p>`:''}</details>`}
+const PH2=[['#','ตอนป่วย / หาหมอ','Sick / seeing a doctor'],
+ ['救急車を呼んでください','Kyūkyūsha o yonde kudasai','ช่วยเรียกรถพยาบาลด้วย','Please call an ambulance'],
+ ['病院に行きたいです','Byōin ni ikitai desu','อยากไปโรงพยาบาล','I want to go to a hospital'],
+ ['ここが痛いです','Koko ga itai desu','เจ็บตรงนี้','It hurts here'],
+ ['お腹が痛いです','Onaka ga itai desu','ปวดท้อง','I have a stomach ache'],
+ ['頭が痛いです','Atama ga itai desu','ปวดหัว','I have a headache'],
+ ['熱があります','Netsu ga arimasu','มีไข้','I have a fever'],
+ ['気分が悪いです','Kibun ga warui desu','รู้สึกไม่สบาย คลื่นไส้','I feel sick'],
+ ['薬のアレルギーがあります','Kusuri no arerugī ga arimasu','แพ้ยา','I am allergic to some medicine'],
+ ['英語が話せる医者はいますか','Eigo ga hanaseru isha wa imasu ka','มีหมอที่พูดอังกฤษได้ไหม','Is there a doctor who speaks English?'],
+ ['旅行保険に入っています','Ryokō hoken ni haitte imasu','มีประกันการเดินทาง','I have travel insurance'],
+ ['領収書と診断書をください','Ryōshūsho to shindansho o kudasai','ขอใบเสร็จและใบรับรองแพทย์ (ไว้เคลมประกัน)','Receipt and medical certificate, please (for insurance)'],
+ ['#','ตอนของหาย','Lost something'],
+ ['パスポートをなくしました','Pasupōto o nakushimashita','พาสปอร์ตหาย','I lost my passport'],
+ ['財布をなくしました','Saifu o nakushimashita','กระเป๋าเงินหาย','I lost my wallet'],
+ ['電車に忘れ物をしました','Densha ni wasuremono o shimashita','ลืมของไว้บนรถไฟ','I left something on the train'],
+ ['交番はどこですか','Kōban wa doko desu ka','ป้อมตำรวจอยู่ที่ไหน','Where is the police box?']];
 const ICPH='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>';
 const ICNAV='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 function renderSOS(){const box=$('#sos-box');if(!box)return;const e=EMB.find(x=>x.id==embSel)||EMB[0];
@@ -910,7 +974,12 @@ function renderSOS(){const box=$('#sos-box');if(!box)return;const e=EMB.find(x=>
   <div class="two"><a class="btn p" href="${dir}" target="_blank" rel="noopener" style="text-decoration:none">${ICNAV} ${tt('นำทาง','Directions')}</a><button class="btn" id="emb-taxi">🚕 ${tt('ให้แท็กซี่ดู','Show taxi')}</button></div>
   <span class="mute">${tt('ก่อนไปติดต่อ ควรโทรถามหรือเช็กวันเวลาทำการที่','Before visiting, call or check opening hours on')} <a href="${e.web}" target="_blank" rel="noopener">${tt('เว็บทางการ','the official website')}</a></span></div></div>
  <div class="card" style="margin-top:12px"><div class="tel"><a class="n" href="tel:+815038162787"><span>${tt('สายด่วนนักท่องเที่ยว JNTO 24 ชม. (อังกฤษ จีน เกาหลี)','JNTO Visitor Hotline, 24h (EN/CN/KR)')}</span><b>050-3816-2787</b></a></div>
- <span class="mute">${tt('เบอร์ฉุกเฉิน 24 ชม. สำหรับคนไทย ดูที่','For the 24-hour hotline for Thai nationals, see')} <a href="https://site.thaiembassy.jp/th/" target="_blank" rel="noopener">${tt('เว็บสถานทูต','the embassy website')}</a></span></div>`;
+ <span class="mute">${tt('เบอร์ฉุกเฉิน 24 ชม. สำหรับคนไทย ดูที่','For the 24-hour hotline for Thai nationals, see')} <a href="https://site.thaiembassy.jp/th/" target="_blank" rel="noopener">${tt('เว็บสถานทูต','the embassy website')}</a></span></div>
+ <h2 style="margin-top:32px">${tt('คู่มือเมื่อเกิดเรื่อง','What to do if...')}</h2>${GUIDES.map(guideHTML).join('')}
+ <div class="card gd"><h3 style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">${ILL.doc}</span>${tt('ประโยคญี่ปุ่น ตอนป่วย / ของหาย','Japanese phrases: sick or lost something')}</h3>
+ <span class="mute">${tt('กด 🔊 ฟังเสียง หรือกด ⛶ ขยายเต็มจอให้หมอหรือเจ้าหน้าที่อ่าน','Tap 🔊 to hear it, or ⛶ to show a doctor or staff full-screen')}</span>
+ <div class="ph" id="ph2">${PH2.map((x,i)=>x[0]=='#'?`<b style="margin-top:8px">${tt(x[1],x[2])}</b>`:`<div><span><b lang="ja">${x[0]}</b><small>${x[1]}</small><small>${tt(x[2],x[3])}</small></span><button data-say="${i}" aria-label="speak">🔊</button><button data-big="${i}" aria-label="show">⛶</button></div>`).join('')}</div></div>`;
+ $('#ph2').onclick=ev=>{const a=ev.target.closest('[data-say]'),g=ev.target.closest('[data-big]');if(a)say(PH2[a.dataset.say][0]);if(g){const x=PH2[g.dataset.big];$('#fl-jp').textContent=x[0];$('#fl-ro').textContent=x[1]+' · '+tt(x[2],x[3]);$('#flash').classList.add('on')}};
  box.querySelectorAll('[data-emb]').forEach(b=>b.onclick=()=>{embSel=b.dataset.emb;ls.set('tr_emb',embSel);embMsg='';renderSOS()});
  $('#emb-taxi').onclick=()=>{$('#fl-jp').textContent=e.jp.replace(/^〒\S+\s*/,'')+' までお願いします';$('#fl-ro').textContent=tt('"ช่วยไปที่อยู่นี้หน่อยครับ/ค่ะ" · ','"Please take me to this address" · ')+tt(e.th,e.en);$('#flash').classList.add('on')};
  $('#emb-gps').onclick=()=>{if(!navigator.geolocation){embMsg=tt('เครื่องนี้หาตำแหน่งไม่ได้','Location not available');return renderSOS()}
@@ -920,6 +989,58 @@ function renderSOS(){const box=$('#sos-box');if(!box)return;const e=EMB.find(x=>
    embSel=best.id;ls.set('tr_emb',embSel);embMsg=tt(`ใกล้คุณที่สุด: ${best.cth} (ประมาณ ${Math.round(bd)} กม.)`,`Nearest: ${best.cen} (about ${Math.round(bd)} km)`);renderSOS()},
    ()=>{embMsg=tt('ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง เลือกเมืองเองได้เลย','Location permission denied — pick a city instead');renderSOS()},{timeout:10000})};
 }
+
+/* ===== install / offline / backup / calendar ===== */
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;renderInstall()});
+addEventListener('appinstalled',()=>{deferredInstall=null;renderInstall()});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function renderInstall(){const el=$('#inst');if(!el)return;if(isStandalone()){el.hidden=true;return}el.hidden=false;
+ const how=deferredInstall?`<button class="btn p" id="inst-b">${tt('ติดตั้งเลย','Install now')}</button>`
+  :isIOS()?`<span class="mute">${tt('ใน Safari กดปุ่มแชร์ <b>⬆︎</b> แล้วเลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b>','In Safari, tap Share <b>⬆︎</b> then <b>"Add to Home Screen"</b>')}</span>`
+  :`<span class="mute">${tt('เปิดเมนู <b>⋮</b> ของเบราว์เซอร์ แล้วเลือก <b>"ติดตั้งแอป"</b> หรือ <b>"เพิ่มลงในหน้าจอหลัก"</b>','Open the browser menu <b>⋮</b> and choose <b>"Install app"</b> or <b>"Add to Home screen"</b>')}</span>`;
+ el.innerHTML=`${ILL.phone}<div><b style="font-size:18px;display:block">${tt('เพิ่ม Okaeshi ลงหน้าจอมือถือ','Add Okaeshi to your home screen')}</b><p class="mute" style="margin:4px 0 10px">${tt('เปิดได้เหมือนแอป และใช้ได้แม้ไม่มีเน็ต เช่นที่สนามบิน ใบเสร็จ เบอร์ฉุกเฉิน และเช็กลิสต์ยังเปิดดูได้','Opens like an app and works offline — receipts, emergency numbers and checklists still open at the airport.')}</p>${how}</div>`;
+ const b=$('#inst-b');if(b)b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;renderInstall()}}
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+async function giveFile(name,text,type){const blob=new Blob([text],{type});
+ try{const f=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})&&isIOS()){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name=='AbortError')return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const ymd=t=>t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
+function dueOf(s){const [y,m,dd]=String(s).split('-').map(Number);const a=new Date(y,m-1,dd);a.setDate(a.getDate()+90);return a}
+function icsEsc(t){return String(t).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n')}
+function saveICS(list){list=list.filter(r=>r.date&&days(r.date)>=0&&r.st<3);if(!list.length){bkMsg=tt('ไม่มีใบเสร็จที่ต้องเตือน','No receipts to remind');renderBackup();return}
+ const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const ev=list.map(r=>{const due=dueOf(r.date),end=new Date(due);end.setDate(end.getDate()+1);const o=opOf(r.op);
+  const sum=tt('คืนภาษี: ','Tax refund: ')+(r.store||'—')+tt(' ครบ 90 วัน',' 90-day deadline');
+  return ['BEGIN:VEVENT','UID:'+r.id+'@okaeshi.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(due),'DTEND;VALUE=DATE:'+ymd(end),'SUMMARY:'+icsEsc(sum),
+   'DESCRIPTION:'+icsEsc(tt('ซื้อวันที่ ','Bought ')+r.date+' · '+on(o)+'\n'+tt('เช็กสถานะเงินคืนที่เว็บบริษัทคืนภาษี','Check your refund status on the refund operator site')),'URL:https://okaeshi.github.io/#receipts',
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:-P1D','END:VALARM','END:VEVENT'].join('\r\n')}).join('\r\n');
+ giveFile(list.length==1?'okaeshi-reminder.ics':'okaeshi-reminders.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Okaeshi//TH','CALSCALE:GREGORIAN',ev,'END:VCALENDAR'].join('\r\n'),'text/calendar')}
+
+let bkMsg='',bkArm=null;
+function renderBackup(){const el=$('#bk');if(!el)return;
+ el.innerHTML=`<h3>💾 ${tt('สำรอง / ย้ายข้อมูล','Back up / move your data')}</h3>
+ <p class="mute" style="margin-top:0">${tt('ข้อมูลอยู่ในมือถือเครื่องนี้เท่านั้น ถ้าล้างเบราว์เซอร์หรือเปลี่ยนเครื่อง ใบเสร็จจะหาย กดบันทึกเป็นไฟล์เก็บไว้ (ส่งเข้า LINE ตัวเองหรือเก็บใน Files ก็ได้) แล้วนำเข้าที่เครื่องใหม่','Your data lives only on this phone. Clearing the browser or changing phones loses it. Save a backup file (send it to yourself on LINE or keep it in Files), then import it on the new phone.')}</p>
+ <div class="row"><button class="btn p" id="bk-x">${tt('บันทึกเป็นไฟล์','Save backup')}</button><label class="btn" style="margin:0">${tt('นำเข้าไฟล์','Import backup')}<input type="file" id="bk-i" accept=".json,application/json" hidden></label><button class="btn" id="bk-c">📅 ${tt('เตือนทุกใบในปฏิทิน','Add all to calendar')}</button></div>
+ ${bkArm?`<div class="warn" style="margin:12px 0 0"><b>${tt('แทนที่ข้อมูลในเครื่องนี้ด้วยไฟล์สำรอง?','Replace this phone\'s data with the backup?')}</b><br>${tt(`ในไฟล์มีใบเสร็จ ${bkArm.n} ใบ ข้อมูลเดิมในเครื่องนี้จะถูกแทนที่`,`The file has ${bkArm.n} receipts. Current data on this phone will be replaced.`)}<div class="row" style="margin-top:8px"><button class="btn p" id="bk-ok">${tt('ยืนยัน นำเข้า','Yes, import')}</button><button class="btn" id="bk-no">${tt('ยกเลิก','Cancel')}</button></div></div>`:''}
+ ${bkMsg?`<p class="mute" style="margin:10px 0 0">${esc(bkMsg)}</p>`:''}
+ <p class="mute" style="margin:10px 0 0;font-size:14px">${tt('📅 ปฏิทินจะเตือนก่อนครบ 90 วัน 7 วันและ 1 วัน เปิดไฟล์ที่ได้แล้วกด "เพิ่ม" ในปฏิทิน','📅 Your calendar will remind you 7 days and 1 day before the 90-day mark. Open the file and tap "Add".')}</p>`;
+ $('#bk-x').onclick=async()=>{bkMsg=tt('กำลังเตรียมไฟล์...','Preparing...');renderBackup();
+  const data={app:'okaeshi',v:1,at:new Date().toISOString(),ls:{},img:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('tr_'))data.ls[k]=localStorage.getItem(k)}
+  for(const r of R){const v=await idb.get(r.id);if(v)data.img[r.id]=v}
+  for(const b of (SP.bills||[])){const v=await idb.get('bill-'+b.id);if(v)data.img['bill-'+b.id]=v}
+  await giveFile('okaeshi-backup-'+ymd(new Date())+'.json',JSON.stringify(data),'application/json');
+  bkMsg=tt(`บันทึกแล้ว: ใบเสร็จ ${R.length} ใบ`,`Saved: ${R.length} receipts`);renderBackup()};
+ $('#bk-i').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!='okaeshi'||!j.ls)throw 0;
+   let n=0;try{n=JSON.parse(j.ls.tr_receipts||'[]').length}catch(x){}bkArm={j,n};bkMsg=''}catch(x){bkArm=null;bkMsg=tt('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Okaeshi','This is not an Okaeshi backup file')}renderBackup()};
+ $('#bk-c').onclick=()=>saveICS(R);
+ if(bkArm){$('#bk-no').onclick=()=>{bkArm=null;renderBackup()};
+  $('#bk-ok').onclick=async()=>{const j=bkArm.j;Object.keys(localStorage).filter(k=>k.startsWith('tr_')).forEach(k=>localStorage.removeItem(k));
+   Object.entries(j.ls).forEach(([k,v])=>{if(k.startsWith('tr_'))localStorage.setItem(k,v)});
+   for(const [k,v] of Object.entries(j.img||{}))await idb.set(k,v);location.hash='#receipts';location.reload()}}}
 /* ===== split bills ===== */
 let SP=ls.get('tr_split',{people:[],bills:[]}),bed=null,bDel=false,spReset=false;
 const PCOL=['#d7263d','#1f3a8a','#2f6f4f','#7a3fa0','#c4561f','#00808a','#8a6d3b','#b3261e','#1d4f91','#5d6680'];
