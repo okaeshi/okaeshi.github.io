@@ -907,13 +907,13 @@ function dbNote(){$('#dbnote').textContent=db?d('dbon'):d('dboff')}
 
 /* suggestions */
 const sgText=()=>'[Okaeshi] '+$('#sg-type').selectedOptions[0].textContent+'\n'+$('#sg-msg').value.trim()+($('#sg-ct').value.trim()?'\n— '+$('#sg-ct').value.trim():'');
-const W3F_KEY='';/* Web3Forms access key: messages go to the owner's inbox; the address itself never appears in this file */
+const W3F_KEY='63c68e12-d238-445a-b799-d5e33de6a704';/* Web3Forms access key: messages go to the owner's inbox; the address itself never appears in this file */
 function sgFallback(){$('#sg-out').textContent=d('sgoff');$('#sg-copy').hidden=false}
 $('#sg-copy').onclick=async()=>{try{await navigator.clipboard.writeText(sgText());$('#sg-out').textContent=d('copied')}catch(e){$('#sg-msg').select()}};
 $('#sgf').onsubmit=async e=>{e.preventDefault();const m=$('#sg-msg').value.trim();if(!m)return;
  const rec={type:$('#sg-type').value,msg:m.slice(0,2000),ct:$('#sg-ct').value.trim().slice(0,200),lang:L,at:Date.now()};
  if($('#sg-hp').checked)return;
- if(W3F_KEY){$('#sg-out').textContent=tt('กำลังส่ง...','Sending...');try{const ty=$('#sg-type').selectedOptions[0].textContent,r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'[Okaeshi] '+ty,from_name:'Okaeshi website',message:rec.msg+(rec.ct?'\n\nติดต่อกลับ: '+rec.ct:'')+'\n\nภาษา: '+L+' · หน้า: '+location.href})}),j=await r.json().catch(()=>({}));
+ if(W3F_KEY){$('#sg-out').textContent=tt('กำลังส่ง...','Sending...');try{const ty=$('#sg-type').selectedOptions[0].textContent,fd=new FormData();fd.append('access_key',W3F_KEY);fd.append('subject','[Okaeshi] '+ty);fd.append('from_name','Okaeshi website');fd.append('message',rec.msg+(rec.ct?'\n\nติดต่อกลับ: '+rec.ct:'')+'\n\nภาษา: '+L+' · หน้า: '+location.href);const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}),j=await r.json().catch(()=>({}));
    if(r.ok&&j.success!==false){$('#sgf').reset();$('#sg-copy').hidden=true;$('#sg-out').textContent=d('sgok');return}}catch(err){}sgFallback();return}
  if(!db||!uid){sgFallback();return}
  try{const ref=db.doc('suggestions/'+uid),snap=await ref.get(),items=snap.exists&&Array.isArray(snap.data().items)?[...snap.data().items]:[];
@@ -2211,7 +2211,7 @@ function renderInstall(){const el=$('#inst');if(!el)return;if(isStandalone()){el
  el.innerHTML=`${ILL.phone}<div><b style="font-size:18px;display:block">${tt('เพิ่ม Okaeshi ลงหน้าจอมือถือ','Add Okaeshi to your home screen')}</b><p class="mute" style="margin:4px 0 10px">${tt('เปิดได้เหมือนแอป และใช้ได้แม้ไม่มีเน็ต เช่นที่สนามบิน ใบเสร็จ เบอร์ฉุกเฉิน และเช็กลิสต์ยังเปิดดูได้','Opens like an app and works offline — receipts, emergency numbers and checklists still open at the airport.')}</p>${how}</div>`;
  const b=$('#inst-b');if(b)b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;renderInstall()}}
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-const BUILD='2026-12-16d';let updChk=Date.now();
+const BUILD='2026-12-16e';let updChk=Date.now();
 setTimeout(()=>loadNews(),1500);
 async function checkUpdate(){updChk=Date.now();try{const t=await (await fetch('./?build='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!=BUILD&&!$('#updbar')){const b=document.createElement('button');b.id='updbar';b.className='updbar';b.innerHTML='✨ '+tt('มีเวอร์ชันใหม่ แตะเพื่ออัปเดต','A new version is ready — tap to update');b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-updChk>10*6e4)checkUpdate()});setInterval(()=>{if(document.visibilityState=='visible')checkUpdate()},30*6e4);
