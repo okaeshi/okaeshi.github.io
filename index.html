@@ -260,6 +260,7 @@ header .wrap{flex-wrap:nowrap}.logo{flex:0 1 auto;min-width:0;white-space:nowrap
 <div class="row" style="margin-top:16px"><button class="btn p" type="submit" data-t="save2">บันทึกร้าน</button><button class="btn" type="button" id="s-cancel" data-t="cancel">ยกเลิก</button></div>
 <p class="mute" id="s-msg"></p>
 </form>
+<div id="chop"></div>
 <div class="sg" id="sg"></div>
 </div></section>
 
@@ -787,6 +788,7 @@ function suggest(list,hint){const box=$('#sugg');if(!list.length){box.innerHTML=
 function pickChain(k){const c=chOf(k);if(!c||!ed)return;ed.chain=k;$('#f-store').value=chName(c);
  const lines=readLines();if(lines.length==1&&!lines[0].amt){lines[0].cat=c[4]=='other'?'other':c[4];setLines(lines)}
  const o=dirOp('',k);if(o&&(!ed.qrOp)){$('#f-op').value=o;$('#det').innerHTML=esc(d('fromdir'))+'<b>'+esc(on(opOf(o)))+'</b>'}
+ else if(!ed.qrOp&&CHOP[k]){$('#f-op').value=CHOP[k][0];$('#det').innerHTML=esc(tt('ร้านเครือนี้ส่วนใหญ่ใช้ ','This chain usually uses '))+'<b>'+esc(on(opOf(CHOP[k][0])))+'</b>'+esc(tt(' · ถ้าใบเสร็จมี QR หรือชื่อบริษัทอื่น ให้ยึดตามใบเสร็จ',' · if the receipt shows a different QR or company, go by the receipt'))}
  suggest(ed.hits.length?ed.hits:[c],ed.hits.length?d('ocrok'):'')}
 $('#sugg').onclick=e=>{const b=e.target.closest('[data-k]');if(b)pickChain(b.dataset.k)};
 $('#f-store').oninput=e=>{if(!ed)return;ed.chain='';const q=e.target.value;const res=searchChains(q);suggest(res.length?res:ed.hits,res.length?'':(ed.hits.length?d('ocrok'):''));
@@ -851,8 +853,19 @@ $('#ck').onchange=e=>{const i=e.target.dataset.i;if(i!=null){CK[i]=e.target.chec
 
 /* stores */
 function allStores(){return db?S:LS}
+/* Chain -> refund operator under the new system (from 1 Nov 2026). [op, fee th, fee en, 1=store's own notice / 0=media or traveller reports]. Sources: lightsplit.com/tools/japan-tax-refund, jptaxrefund.com, getaroundjapan.jp (checked Dec 2026) */
+const CHOP={donki:['jtr','ไม่หัก (ร้านประกาศ)','No fee (store notice)',1],bic:['jtr','มีรายงานว่าไม่หัก','Reported free',0],yodobashi:['gb','ประมาณ 2.3%','About 2.3%',0],uniqlo:['jtr','ประมาณ 1%','About 1%',1],gu:['jtr','ประมาณ 1%','About 1%',1],muji:['jtr','',''],mk:['jtr','ประมาณ 0.3%','About 0.3%',1],cocokara:['jtr','ประมาณ 0.3%','About 0.3%',1],
+ tsuruha:['jtr','มีรายงานว่าไม่หัก','Reported free',0],sundrug:['jtr','มีรายงานว่าไม่หัก','Reported free',0],daikoku:['jtr','มีรายงานว่าไม่หัก','Reported free',0],welcia:['jpr','ประมาณ 1.2%','About 1.2%',0],kokumin:['jpr','ประมาณ 1.25%','About 1.25%',0],sugi:['gb','','',0],
+ takashimaya:['gb','ประมาณ 2.3%','About 2.3%',1],daimaru:['gb','ไม่เกิน 2.3%','Up to 2.3%',1],matsuzakaya:['gb','ไม่เกิน 2.3%','Up to 2.3%',1],hankyu:['gb','ประมาณ 2.3%','About 2.3%',1],hanshin:['gb','ประมาณ 2.3%','About 2.3%',1],isetan:['gb','','',0],mitsukoshi:['gb','','',0],seibu:['gb','','',1],sogo:['gb','','',1],
+ lumine:['jtr','ประมาณ 2.4%','About 2.4%',1],tobu:['jtr','ประมาณ 1%','About 1%',0],lalaport:['pie','ประมาณ 1.5%','About 1.5%',0],mop:['pie','ประมาณ 1.5%','About 1.5%',0]};
+function renderChop(q){const el=$('#chop');if(!el)return;const rows=Object.keys(CHOP).map(k=>[k,chOf(k)]).filter(x=>x[1]&&(!q||nz([x[1][1],x[1][2],x[1][3]].join(' ')).includes(q)));
+ if(!rows.length){el.innerHTML='';return}
+ el.innerHTML=`<details class="card" style="margin:0 0 14px"${q?' open':''}><summary><b>🏬 ${tt('ร้านเครือใหญ่ใช้บริษัทไหน','Which company big chains use')}</b> <span class="mute">(${rows.length})</span></summary>
+ <p class="mute" style="margin:8px 0">${tt('ร้านเป็นคนเลือกบริษัทคืนภาษี เครือเดียวกันส่วนใหญ่ใช้เจ้าเดียวกันทุกสาขา แต่<b>สาขาที่อยู่ในห้าง/เอาต์เล็ต อาจใช้เจ้าของห้างแทน</b> ยึด QR หรือชื่อบริษัทบนใบเสร็จเป็นหลักเสมอ','The shop picks the refund company. A chain usually uses one company everywhere, but <b>branches inside department stores or outlets may use the mall’s company</b>. Always go by the QR or company printed on your receipt')}</p>
+ <div style="display:grid;gap:6px">${rows.map(([k,c])=>{const x=CHOP[k],o=opOf(x[0]);return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px"><span><b>${esc(chName(c))}</b>${x[1]?`<br><span class="mute" style="font-size:13px">${tt('หักค่าธรรมเนียม ','Fee ')}${esc(tt(x[1],x[2]))}</span>`:''}</span><span class="chip" style="background:${o.c};white-space:nowrap">${esc(on(o))}${x[3]?'':' *'}</span></div>`}).join('')}</div>
+ <p class="mute" style="font-size:13px;margin:10px 0 0">${tt('* = จากข่าว/ประสบการณ์นักเดินทาง ยังไม่เห็นประกาศของร้านเอง · ค่าธรรมเนียมคิดจากราคาสินค้า อาจเปลี่ยนได้ (ข้อมูล ธ.ค. 2026)','* = from news or traveller reports, not the store’s own notice · fees are of the purchase price and may change (Dec 2026)')}</p></details>`}
 function renderS(){
- const q=nz($('#q').value),list=allStores().filter(s=>{if(!q)return true;const c=chOf(s.chain);return nz([s.name,s.br,s.city,c&&c[1],c&&c[2],c&&c[3]].join(' ')).includes(q)});
+ const q=nz($('#q').value);renderChop(q);const list=allStores().filter(s=>{if(!q)return true;const c=chOf(s.chain);return nz([s.name,s.br,s.city,c&&c[1],c&&c[2],c&&c[3]].join(' ')).includes(q)});
  if(!list.length){const h=chHits($('#q').value);$('#sg').innerHTML=`<p class="mute">${d('nost')}</p>`+(h.length?`<div class="card" style="max-width:520px"><b>${esc(chName(h[0]))}</b> <span class="mute" lang="ja">${esc(h[0][1])}</span><p class="mute" style="margin:6px 0 10px">${tt('ยังไม่มีใครเพิ่มสาขาของร้านนี้ ถ้าคุณรู้ว่าร้านนี้ใช้บริษัทคืนภาษีเจ้าไหน ช่วยเพิ่มให้คนถัดไปได้ หรือถ่ายใบเสร็จแล้วเว็บจะอ่าน QR ให้','No branch added yet. If you know which refund company it uses, add it for the next traveller — or snap the receipt and we’ll read the QR')}</p><button class="btn p" id="sg-add" data-n="${esc(chName(h[0]))}">+ ${tt('เพิ่มร้านนี้','Add this store')}</button></div>`:'');const ad=$('#sg-add');if(ad)ad.onclick=()=>{$('#sform').classList.add('on');$('#s-name').value=ad.dataset.n;$('#s-br').focus()};return}
  $('#sg').innerHTML=list.map(s=>{const o=opOf(s.op),ph=(s.ph||[]).filter(x=>/^[\w-]+$/.test(x)),m=safe(s.map),c=chOf(s.chain);
   return `<div class="card s">${ph.length?`<div class="ph">${ph.map(x=>`<button data-src="/_blob/${x}"><img src="/_blob/${x}" alt="" loading="lazy"></button>`).join('')}</div>`:(s.img&&s.img.length?`<div class="ph">${s.img.map(x=>`<button data-src="${x}"><img src="${x}" alt=""></button>`).join('')}</div>`:'')}<h3>${esc(s.name)}</h3>${c?`<div class="mute">${esc(c[1])}</div>`:''}<p class="mute">${esc([s.br,s.city].filter(Boolean).join(' · '))}</p><span class="chip" style="background:${o.c}">${esc(on(o))}</span>${m?` <a href="${esc(m)}">${d('maps')} ↗</a>`:''}</div>`}).join('');
@@ -1868,7 +1881,7 @@ function renderInstall(){const el=$('#inst');if(!el)return;if(isStandalone()){el
  el.innerHTML=`${ILL.phone}<div><b style="font-size:18px;display:block">${tt('เพิ่ม Okaeshi ลงหน้าจอมือถือ','Add Okaeshi to your home screen')}</b><p class="mute" style="margin:4px 0 10px">${tt('เปิดได้เหมือนแอป และใช้ได้แม้ไม่มีเน็ต เช่นที่สนามบิน ใบเสร็จ เบอร์ฉุกเฉิน และเช็กลิสต์ยังเปิดดูได้','Opens like an app and works offline — receipts, emergency numbers and checklists still open at the airport.')}</p>${how}</div>`;
  const b=$('#inst-b');if(b)b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;renderInstall()}}
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-const BUILD='2026-12-15v';let updChk=Date.now();
+const BUILD='2026-12-15w';let updChk=Date.now();
 setTimeout(()=>loadNews(),1500);
 async function checkUpdate(){updChk=Date.now();try{const t=await (await fetch('./?build='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!=BUILD&&!$('#updbar')){const b=document.createElement('button');b.id='updbar';b.className='updbar';b.innerHTML='✨ '+tt('มีเวอร์ชันใหม่ แตะเพื่ออัปเดต','A new version is ready — tap to update');b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-updChk>10*6e4)checkUpdate()});setInterval(()=>{if(document.visibilityState=='visible')checkUpdate()},30*6e4);
