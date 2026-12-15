@@ -522,6 +522,7 @@ html[data-fs=lg] body{zoom:1.15}#fsb[aria-pressed=true]{background:var(--acc2);b
 <section class="view" id="v-split"><div class="wrap">
 <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="sp-h"></h2><button class="btn p" id="sp-new"></button></div>
 <p class="mute" id="sp-n"></p>
+<div class="chips" id="sp-cur" style="margin:0 0 12px"></div>
 <div class="card"><h3 id="sp-ph"></h3><div class="pp" id="sp-pp"></div>
 <div class="add3" style="margin-top:10px;grid-template-columns:minmax(0,1fr) auto"><input id="sp-pn" maxlength="20"><button class="btn" id="sp-padd"></button></div></div>
 <h3 style="margin-top:22px" id="sp-sh"></h3><div class="settle" id="sp-st"></div>
@@ -531,7 +532,7 @@ html[data-fs=lg] body{zoom:1.15}#fsb[aria-pressed=true]{background:var(--acc2);b
 </div></section>
 <div class="ov" id="bov" role="dialog" aria-modal="true"><form class="sheet" id="bed">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0" id="b-t"></h3><button type="button" class="btn" id="b-x" aria-label="close">✕</button></div>
-<div class="row2"><div><label for="b-n" id="b-nl"></label><input id="b-n" required maxlength="60"></div><div><label for="b-d" id="b-dl"></label><input id="b-d" type="date"></div></div>
+<div class="row2"><div><label for="b-n" id="b-nl"></label><input id="b-n" maxlength="60"></div><div><label for="b-d" id="b-dl"></label><input id="b-d" type="date"></div></div>
 <label for="b-pay" id="b-payl"></label><select id="b-pay"></select>
 <div class="row" style="margin-top:12px"><label class="btn" style="margin:0;color:var(--ink)"><input id="b-cam" type="file" accept="image/*" capture="environment" hidden><span id="b-caml"></span></label><label class="btn" style="margin:0;color:var(--ink)"><input id="b-pick" type="file" accept="image/*" hidden><span id="b-pickl"></span></label><button type="button" class="th" id="b-th" style="width:54px;height:54px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)" hidden><img id="b-img" alt="" style="width:100%;height:100%;object-fit:cover"></button></div>
 <p class="mute" id="b-st" aria-live="polite"></p>
@@ -1828,7 +1829,7 @@ function renderInstall(){const el=$('#inst');if(!el)return;if(isStandalone()){el
  el.innerHTML=`${ILL.phone}<div><b style="font-size:18px;display:block">${tt('เพิ่ม Okaeshi ลงหน้าจอมือถือ','Add Okaeshi to your home screen')}</b><p class="mute" style="margin:4px 0 10px">${tt('เปิดได้เหมือนแอป และใช้ได้แม้ไม่มีเน็ต เช่นที่สนามบิน ใบเสร็จ เบอร์ฉุกเฉิน และเช็กลิสต์ยังเปิดดูได้','Opens like an app and works offline — receipts, emergency numbers and checklists still open at the airport.')}</p>${how}</div>`;
  const b=$('#inst-b');if(b)b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;renderInstall()}}
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-const BUILD='2026-12-15s';let updChk=Date.now();
+const BUILD='2026-12-15t';let updChk=Date.now();
 setTimeout(()=>loadNews(),1500);
 async function checkUpdate(){updChk=Date.now();try{const t=await (await fetch('./?build='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!=BUILD&&!$('#updbar')){const b=document.createElement('button');b.id='updbar';b.className='updbar';b.innerHTML='✨ '+tt('มีเวอร์ชันใหม่ แตะเพื่ออัปเดต','A new version is ready — tap to update');b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-updChk>10*6e4)checkUpdate()});setInterval(()=>{if(document.visibilityState=='visible')checkUpdate()},30*6e4);
@@ -1872,6 +1873,7 @@ function renderBackup(){const el=$('#bk');if(!el)return;
    for(const [k,v] of Object.entries(j.img||{}))await idb.set(k,v);location.hash='#receipts';location.reload()}}}
 /* ===== split bills ===== */
 let SP=ls.get('tr_split',{people:[],bills:[]}),bed=null,bDel=false,spReset=false;
+const spY=n=>SP.cur=='thb'?fmtB(n):fmtY(n),spB=n=>SP.cur=='thb'?'':'≈ '+fmtB(thb(n));
 const PCOL=['#d7263d','#1f3a8a','#2f6f4f','#7a3fa0','#c4561f','#00808a','#8a6d3b','#b3261e','#1d4f91','#5d6680'];
 const pOf=id=>SP.people.find(p=>p.id==id),pCol=id=>PCOL[Math.max(0,SP.people.findIndex(p=>p.id==id))%PCOL.length];
 const saveSP=()=>ls.set('tr_split',SP);
@@ -1888,26 +1890,28 @@ function settleAll(){const bal={};SP.people.forEach(p=>bal[p.id]=0);
 function renderSplit(){if(!$('#sp-h'))return;
  $('#sp-h').textContent=tt('หารบิลกับเพื่อน','Split bills with friends');$('#sp-new').textContent=tt('+ เพิ่มบิลร้าน','+ Add a bill');
  $('#sp-n').textContent=tt('เพิ่มชื่อเพื่อนก่อน แล้วบันทึกบิลแต่ละร้าน ถ่ายใบเสร็จให้อ่านรายการอาหารได้ เลือกว่าแต่ละจานใครหารบ้าง ใครจ่ายไปก่อน เว็บสรุปให้ว่าใครต้องโอนให้ใคร','Add your friends, then log each restaurant bill. Snap the receipt to read the dishes, choose who shares each one and who paid — we work out who owes whom.');
+ $('#sp-cur').innerHTML=`<span class="mute" style="align-self:center">${tt('สกุลเงิน','Currency')}:</span>`+[['jpy','¥ '+tt('เยน','Yen')],['thb','฿ '+tt('บาท','Baht')]].map(c=>`<button data-cur="${c[0]}" aria-pressed="${(SP.cur||'jpy')==c[0]}">${c[1]}</button>`).join('');
  $('#sp-ph').textContent=tt('ใครไปด้วยบ้าง','Who’s in the group');$('#sp-pn').placeholder=tt('ชื่อเพื่อน','Friend’s name');$('#sp-padd').textContent=tt('เพิ่ม','Add');
  $('#sp-pp').innerHTML=SP.people.length?SP.people.map(p=>`<span class="pc" style="background:${pCol(p.id)}">${esc(p.n)}<button data-rm="${p.id}" aria-label="remove">✕</button></span>`).join(''):`<span class="mute">${tt('ยังไม่มีชื่อ เริ่มจากใส่ชื่อตัวเองก่อน','No one yet — start with your own name')}</span>`;
  $('#sp-sh').textContent=tt('ใครต้องโอนให้ใคร','Who pays whom');
- const st=settleAll();$('#sp-st').innerHTML=st.out.length?st.out.map(t=>`<div><span><b style="color:${pCol(t[0])}">${esc(pOf(t[0]).n)}</b> → <b style="color:${pCol(t[1])}">${esc(pOf(t[1]).n)}</b></span><span><b>${fmtY(t[2])}</b><br><span class="mute">≈ ${fmtB(thb(t[2]))}</span></span></div>`).join(''):`<span class="mute">${SP.bills.length?tt('ทุกคนจ่ายครบแล้ว ไม่ต้องโอน','All settled — nobody owes anything'):tt('ยังไม่มีบิล','No bills yet')}</span>`;
+ const st=settleAll();$('#sp-st').innerHTML=st.out.length?st.out.map(t=>`<div><span><b style="color:${pCol(t[0])}">${esc(pOf(t[0]).n)}</b> → <b style="color:${pCol(t[1])}">${esc(pOf(t[1]).n)}</b></span><span><b>${spY(t[2])}</b><br><span class="mute">${spB(t[2])}</span></span></div>`).join(''):`<span class="mute">${SP.bills.length?tt('ทุกคนจ่ายครบแล้ว ไม่ต้องโอน','All settled — nobody owes anything'):tt('ยังไม่มีบิล','No bills yet')}</span>`;
  $('#sp-copy').textContent=tt('คัดลอกสรุปส่งเข้ากลุ่ม LINE','Copy summary for the group chat');
  $('#sp-bh').textContent=tt('บิลทั้งหมด','All bills')+` (${SP.bills.length})`;
  $('#sp-bl').innerHTML=SP.bills.map(b=>{const c=billCalc(b),pay=pOf(b.payer);return `<div class="card bc" data-id="${esc(b.id)}">${b.thumb?`<button class="th" data-zoom><img src="${b.thumb}" alt=""></button>`:'<div class="noimg">🍜</div>'}<div>
   <h3 style="margin:0">${esc(b.name||'—')}</h3><span class="mute">${esc(b.date||'')} · ${b.items.length} ${tt('รายการ','items')}</span>
-  <div><b style="font-size:20px">${fmtY(c.total)}</b> <span class="mute">≈ ${fmtB(thb(c.total))}</span></div>
+  <div><b style="font-size:20px">${spY(c.total)}</b> <span class="mute">${spB(c.total)}</span></div>
   <div class="mute">${tt('จ่ายก่อนโดย ','Paid by ')}<b style="color:${pay?pCol(pay.id):'inherit'}">${esc(pay?pay.n:tt('ยังไม่ระบุ','not set'))}</b></div>
-  <div class="shares">${Object.entries(c.per).map(([id,v])=>`<span>${esc((pOf(id)||{}).n||'?')} ${fmtY(v)}</span>`).join('')}</div>
+  <div class="shares">${Object.entries(c.per).map(([id,v])=>`<span>${esc((pOf(id)||{}).n||'?')} ${spY(v)}</span>`).join('')}</div>
   <button class="btn" data-edit>${tt('แก้ไข','Edit')}</button></div></div>`}).join('');
  $('#sp-reset').textContent=spReset?tt('กดอีกครั้งเพื่อลบทั้งหมด','Tap again to clear all'):tt('ล้างข้อมูลทริปนี้ทั้งหมด','Clear this trip');
 }
 function addPerson(){const n=$('#sp-pn').value.trim();if(!n)return;SP.people.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),n:n.slice(0,20)});saveSP();$('#sp-pn').value='';renderSplit();$('#sp-pn').focus()}
+$('#sp-cur').onclick=e=>{const c=e.target.closest('[data-cur]');if(!c)return;SP.cur=c.dataset.cur;saveSP();renderSplit()};
 $('#sp-padd').onclick=addPerson;$('#sp-pn').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();addPerson()}};
 $('#sp-pp').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){SP.people=SP.people.filter(p=>p.id!=b.dataset.rm);saveSP();renderSplit()}};
 $('#sp-copy').onclick=async()=>{const st=settleAll();const lines=['🧾 Okaeshi · '+tt('สรุปหารบิล','Bill split')];
- SP.bills.forEach(b=>{const c=billCalc(b);lines.push(`• ${b.name} ${fmtY(c.total)} (${tt('จ่ายโดย','paid by')} ${(pOf(b.payer)||{n:'-'}).n})`)});lines.push('');
- st.out.forEach(t=>lines.push(`${pOf(t[0]).n} → ${pOf(t[1]).n}: ${fmtY(t[2])} ≈ ${fmtB(thb(t[2]))}`));if(!st.out.length)lines.push(tt('ไม่มีใครต้องโอน','Nobody owes anything'));
+ SP.bills.forEach(b=>{const c=billCalc(b);lines.push(`• ${b.name} ${spY(c.total)} (${tt('จ่ายโดย','paid by')} ${(pOf(b.payer)||{n:'-'}).n})`)});lines.push('');
+ st.out.forEach(t=>lines.push(`${pOf(t[0]).n} → ${pOf(t[1]).n}: ${spY(t[2])} ${spB(t[2])}`));if(!st.out.length)lines.push(tt('ไม่มีใครต้องโอน','Nobody owes anything'));
  lines.push('','okaeshi.github.io');
  try{await navigator.clipboard.writeText(lines.join('\n'));$('#sp-cm').textContent=tt('คัดลอกแล้ว','Copied')}catch(e){$('#sp-cm').textContent=lines.join(' | ')}};
 $('#sp-reset').onclick=()=>{if(!spReset){spReset=true;renderSplit();return}spReset=false;SP.bills.forEach(b=>idb.del('bill-'+b.id));SP={people:SP.people,bills:[]};saveSP();renderSplit()};
@@ -1915,13 +1919,13 @@ $('#sp-bl').onclick=async e=>{const c=e.target.closest('.bc');if(!c)return;const
  if(e.target.closest('[data-zoom]')){lightbox((await idb.get('bill-'+b.id))||b.thumb);return}if(e.target.closest('[data-edit]'))openBill(b)};
 $('#sp-new').onclick=()=>openBill(null);
 /* bill editor */
-function itemHTML(it){const who=it.who||SP.people.map(p=>p.id);return `<div class="it" data-iid="${esc(it.id)}"><div class="r1"><input class="in" value="${esc(it.n||'')}" placeholder="${tt('ชื่ออาหาร','Dish')}" maxlength="60"><input class="ip" type="number" inputmode="numeric" value="${it.p||''}" placeholder="¥"><input class="iq" type="number" inputmode="numeric" min="1" value="${it.q||1}" aria-label="qty"><button type="button" class="x" aria-label="remove">✕</button></div>
+function itemHTML(it){const who=it.who||SP.people.map(p=>p.id);return `<div class="it" data-iid="${esc(it.id)}"><div class="r1"><input class="in" value="${esc(it.n||'')}" placeholder="${tt('ชื่ออาหาร','Dish')}" maxlength="60"><input class="ip" type="number" inputmode="numeric" value="${it.p||''}" placeholder="${SP.cur=='thb'?'฿':'¥'}"><input class="iq" type="number" inputmode="numeric" min="1" value="${it.q||1}" aria-label="qty"><button type="button" class="x" aria-label="remove">✕</button></div>
  <div class="who">${SP.people.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${who.includes(p.id)}" style="${who.includes(p.id)?'background:'+pCol(p.id):''}">${esc(p.n)}</button>`).join('')}</div></div>`}
 function readItems(){return [...$$('#b-items .it')].map(x=>({id:x.dataset.iid,n:x.querySelector('.in').value.trim(),p:+x.querySelector('.ip').value||0,q:Math.max(1,+x.querySelector('.iq').value||1),who:[...x.querySelectorAll('.who [aria-pressed=true]')].map(b=>b.dataset.p)})).filter(i=>i.n||i.p)}
 const nid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function bSum(){if(!bed)return;const b={items:readItems(),tax:$('#b-tax').value,svc:+$('#b-svc').value||0};const c=billCalc(b);
- $('#b-sum').innerHTML=`<span>${tt('รวมรายการ','Items')}</span><span>${fmtY(c.sub)}</span>${c.svcA?`<span>Service ${b.svc}%</span><span>${fmtY(c.svcA)}</span>`:''}${c.taxA?`<span>${tt('ภาษี','Tax')}</span><span>${fmtY(c.taxA)}</span>`:''}<b>${tt('ยอดรวม','Total')}</b><b>${fmtY(c.total)} <span class="mute" style="font-weight:400">≈ ${fmtB(thb(c.total))}</span></b>${bed.ocrTotal?`<span class="mute">${tt('ยอดรวมบนใบเสร็จ','Receipt total')}</span><span class="mute">${fmtY(bed.ocrTotal)}${Math.abs(bed.ocrTotal-c.total)>2?' ⚠':' ✓'}</span>`:''}`+
-  Object.entries(c.per).map(([id,v])=>`<span style="color:${pCol(id)};font-weight:600">${esc((pOf(id)||{}).n||'?')}</span><span>${fmtY(v)} · ${fmtB(thb(v))}</span>`).join('')}
+ $('#b-sum').innerHTML=`<span>${tt('รวมรายการ','Items')}</span><span>${spY(c.sub)}</span>${c.svcA?`<span>Service ${b.svc}%</span><span>${spY(c.svcA)}</span>`:''}${c.taxA?`<span>${tt('ภาษี','Tax')}</span><span>${spY(c.taxA)}</span>`:''}<b>${tt('ยอดรวม','Total')}</b><b>${spY(c.total)} <span class="mute" style="font-weight:400">${spB(c.total)}</span></b>${bed.ocrTotal?`<span class="mute">${tt('ยอดรวมบนใบเสร็จ','Receipt total')}</span><span class="mute">${spY(bed.ocrTotal)}${Math.abs(bed.ocrTotal-c.total)>2?' ⚠':' ✓'}</span>`:''}`+
+  Object.entries(c.per).map(([id,v])=>`<span style="color:${pCol(id)};font-weight:600">${esc((pOf(id)||{}).n||'?')}</span><span>${spY(v)}${SP.cur=='thb'?'':' · '+fmtB(thb(v))}</span>`).join('')}
 function openBill(b){if(!SP.people.length){$('#sp-pn').focus();$('#sp-pn').placeholder=tt('ใส่ชื่อเพื่อนก่อนนะ','Add people first');return}
  bed={id:b?b.id:'b'+Date.now().toString(36),isNew:!b,thumb:b?b.thumb:'',full:null,ocrTotal:b?b.ocrTotal||0:0};bDel=false;
  $('#b-t').textContent=b?tt('แก้ไขบิล','Edit bill'):tt('บิลใหม่','New bill');$('#b-nl').textContent=tt('ชื่อร้าน','Restaurant');$('#b-dl').textContent=tt('วันที่','Date');$('#b-payl').textContent=tt('ใครจ่ายไปก่อน','Who paid');
@@ -1937,26 +1941,40 @@ $('#b-add').onclick=()=>{$('#b-items').insertAdjacentHTML('beforeend',itemHTML({
 $('#b-items').onclick=e=>{const x=e.target.closest('.x');if(x){x.closest('.it').remove();bSum();return}const w=e.target.closest('.who button');if(w){const on=w.getAttribute('aria-pressed')!='true';w.setAttribute('aria-pressed',on);w.style.background=on?pCol(w.dataset.p):'';bSum()}};
 $('#b-items').oninput=bSum;$('#b-tax').onchange=bSum;$('#b-svc').oninput=bSum;
 $('#b-th').onclick=async()=>{if(bed)lightbox(bed.full||(await idb.get('bill-'+bed.id))||bed.thumb)};
-const SKIP=/合計|小計|総計|計|税|消費|お釣|釣|預|現金|クレジット|カード|支払|対象|点数|内訳|値引|割引|ポイント|領収|tel|total|subtotal|change|cash|visa|master|tax|ｻｰﾋﾞｽ料|サービス料/i;
-function parseItems(text){const items=[];let total=0;
- text.split(/\n/).forEach(raw=>{const l=raw.normalize('NFKC').replace(/\s+/g,' ').trim();if(!l)return;const m=l.match(/^(.*?)[\s¥\\]*([0-9]{1,3}(?:[,.][0-9]{3})+|[0-9]{2,6})\s*(?:円|-)?\s*\*?$/);if(!m)return;
-  const name=m[1].replace(/[¥\\@*#:：]+$/,'').replace(/\s*[xX×]\s*\d+$/,'').trim(),price=+m[2].replace(/[,.]/g,'');
-  if(/合計|総計|total/i.test(l)&&!/小計|sub/i.test(l)){total=Math.max(total,price);return}
-  if(!name||SKIP.test(l)||price<10||price>300000||/^[\d\s\-\/:]+$/.test(name))return;
-  const q=(l.match(/[xX×]\s*(\d{1,2})/)||[])[1];items.push({id:nid(),n:name.slice(0,60),p:q?Math.round(price/ +q):price,q:q?+q:1})});
+const SKIP=/合計|小計|総計|計|税|消費|お釣|釣|預|現金|クレジット|カード|支払|対象|点数|内訳|値引|割引|ポイント|領収|tel|total|subtotal|change|cash|visa|master|tax|vat|ｻｰﾋﾞｽ料|サービス料|ภาษี|ทอน|เงินสด|รับเงิน|ส่วนลด|ค่าบริการ|โต๊ะ|tran|ใบเสร็จ|เลขที่|วันที่|เวลา|พนักงาน|ขอบคุณ/i;
+const TOTRX=/合計|総計|お会計|total|grand|รวมทั้งสิ้น|ยอดชำระ|ยอดสุทธิ|สุทธิ|ยอดรวม|รวมเงิน/i;
+function parseItems(text){const items=[];let total=0;text=text.normalize('NFKC').replace(/(\d)\.(\d{3})(?![\d.])/g,'$1$2').replace(/(\d),(\d{2})(?!\d)/g,'$1.$2');const dec=(text.match(/\d\.\d{2}(?!\d)/g)||[]).length>=3;
+ const num=x=>{x=x.replace(/,/g,'');return dec&&!x.includes('.')&&x.length>=3&&/00$/.test(x)?+x/100:+x};
+ text.split(/\n/).forEach(raw=>{const l=raw.normalize('NFKC').replace(/[|]/g,' ').replace(/\s+/g,' ').trim();if(!l)return;
+  const m=l.match(/^(.*?)((?:\s*[¥\\฿]?\s*\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\s*[¥\\฿]?\s*\d+(?:\.\d{1,2})?)+)\s*(?:円|บาท|-|\*)?$/);if(!m)return;
+  let name=m[1].replace(/[¥\\฿@*#:：.\-]+$/,'').trim();const ns=(m[2].match(/\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g)||[]).map(num);if(!ns.length)return;
+  const last=ns[ns.length-1];
+  if(TOTRX.test(l)&&!/小計|sub/i.test(l)){total=Math.max(total,Math.round(last));return}
+  name=name.replace(/([\u3040-\u30ff\u4e00-\u9fff])\s+(?=[\u3040-\u30ff\u4e00-\u9fff])/g,'$1');
+  if(!name||SKIP.test(l)||/\d\s*年|\d{1,2}\s*[:：]\s*\d{2}|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}/.test(l)||/^[\d\s\-\/:.]+$/.test(name))return;
+  let q=1,unit=last;const tks=m[2].match(/\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g)||[];
+  if(ns.length>=3){const a=ns[ns.length-3],b=ns[ns.length-2];if(Number.isInteger(a)&&a>=1&&a<=99&&Math.abs(a*b-last)<0.6){q=a;unit=b}}
+  else if(ns.length==2&&(()=>{const tk=tks[0];for(let k=1;k<=2&&k<tk.length;k++){const qq=+tk.slice(0,k),rest=num(tk.slice(k));if(qq>=1&&rest>=5&&Math.abs(qq*rest-last)<0.6){q=qq;unit=rest;return true}}return false})()){}
+  else if(ns.length==2){const a=ns[0];if(Number.isInteger(a)&&a>=1&&a<=99&&a!=last&&Math.abs(last/a-Math.round(last/a))<0.01&&last/a>=5){q=a;unit=last/a}else if(Math.abs(ns[0]-last)<0.01)unit=last}
+  const xq=(l.match(/[xX×]\s*(\d{1,2})\b/)||[])[1];if(xq&&q==1){q=+xq;unit=last/q}name=name.replace(/\s*[xX×]\s*\d*$/,'').trim();
+  if(unit<10||unit>300000||(name.match(/\p{L}/gu)||[]).length<2)return;
+  items.push({id:nid(),n:name.slice(0,60),p:Math.round(unit*100)/100,q})});
+ if(total)for(let k=items.length-1;k>=0;k--)if(Math.abs(items[k].p*items[k].q-total)<1&&items.length>1)items.splice(k,1);
  return{items,total}}
 async function billPhoto(f){if(!f||!bed)return;const st=$('#b-st');st.textContent=tt('กำลังอ่านใบเสร็จ… ครั้งแรกอาจใช้เวลา 10–30 วินาที','Reading the receipt… the first time can take 10–30 s');
  try{const img=await loadImg(f);bed.full=draw(img,1400).toDataURL('image/jpeg',.78);bed.thumb=draw(img,300).toDataURL('image/jpeg',.6);$('#b-img').src=bed.thumb;$('#b-th').hidden=false;const myId=bed.id;
   if(!$('#b-n').value){}
   if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-  const r=await Tesseract.recognize(draw(img,1600),'jpn+eng');if(!bed||bed.id!=myId)return;const txt=(r&&r.data&&r.data.text)||'';
-  const hit=chainsIn(txt.split('\n').slice(0,6).join(' '));if(hit.length&&!$('#b-n').value)$('#b-n').value=chName(hit[0]);
-  const p=parseItems(txt);if(p.total)bed.ocrTotal=p.total;
-  if(p.items.length){const cur=readItems();$('#b-items').innerHTML=cur.concat(p.items).map(itemHTML).join('');st.textContent=tt(`อ่านได้ ${p.items.length} รายการ ตรวจชื่อกับราคาอีกครั้ง แก้หรือเพิ่มรายการที่ขาดได้`,`Read ${p.items.length} items — check names and prices, fix or add any missing`)}
+  const cv=draw(img,1600),rd=async lg=>{const r=await Tesseract.recognize(cv,lg);return (r&&r.data&&r.data.text)||''};
+  let txt=await rd('jpn+eng');if(!bed||bed.id!=myId)return;let p=parseItems(txt);
+  const kana=(txt.match(/[\u3040-\u30ff]/g)||[]).length;
+  if(p.items.length<3||kana<6){st.textContent=tt('ลองอ่านเป็นภาษาไทยอีกรอบ…','Trying again as a Thai receipt…');const t2=await rd('tha+eng');if(!bed||bed.id!=myId)return;const p2=parseItems(t2);if(p2.items.length>=p.items.length||kana<6&&p2.items.length>=Math.min(3,p.items.length)){p=p2;txt=t2;if(/[\u0e00-\u0e7f]{3}/.test(t2)&&SP.cur!='thb'){SP.cur='thb';saveSP();renderSplit();bed.thaiNote=1}}}
+  const hit=chainsIn(txt.split('\n').slice(0,6).join(' '));if(hit.length&&!$('#b-n').value)$('#b-n').value=chName(hit[0]);if(p.total)bed.ocrTotal=p.total;
+  if(p.items.length){const cur=readItems();$('#b-items').innerHTML=cur.concat(p.items).map(itemHTML).join('');st.textContent=tt(`อ่านได้ ${p.items.length} รายการ ตรวจชื่อกับราคาอีกครั้ง แก้หรือเพิ่มรายการที่ขาดได้`,`Read ${p.items.length} items — check names and prices, fix or add any missing`)+(bed.thaiNote?tt(' · เป็นใบเสร็จไทย เปลี่ยนสกุลเงินเป็นบาทให้แล้ว',' · Thai receipt — currency switched to baht'):'')}
   else st.textContent=tt('อ่านรายการไม่ออก ใส่รายการเองได้เลย รูปใบเสร็จบันทึกไว้แล้ว','Couldn’t read the items — add them by hand; the photo is saved');
   bSum()}catch(e){st.textContent=tt('อ่านใบเสร็จไม่ได้ ใส่รายการเองได้เลย','Couldn’t read the receipt — add items by hand')}}
 $('#b-cam').onchange=e=>{const f=e.target.files[0];e.target.value='';billPhoto(f)};$('#b-pick').onchange=e=>{const f=e.target.files[0];e.target.value='';billPhoto(f)};
-$('#bed').onsubmit=async e=>{e.preventDefault();if(!bed)return;const rec={id:bed.id,name:$('#b-n').value.trim(),date:$('#b-d').value||today(),payer:$('#b-pay').value,tax:$('#b-tax').value,svc:+$('#b-svc').value||0,items:readItems(),thumb:bed.thumb,ocrTotal:bed.ocrTotal};
+$('#bed').onsubmit=async e=>{e.preventDefault();if(!bed)return;const rec={id:bed.id,name:$('#b-n').value.trim()||tt('บิลที่ ','Bill ')+(SP.bills.filter(x=>x.id!=bed.id).length+1),date:$('#b-d').value||today(),payer:$('#b-pay').value,tax:$('#b-tax').value,svc:+$('#b-svc').value||0,items:readItems(),thumb:bed.thumb,ocrTotal:bed.ocrTotal};
  const i=SP.bills.findIndex(x=>x.id==rec.id);if(i>=0)SP.bills[i]=rec;else SP.bills.unshift(rec);if(bed.full)await idb.set('bill-'+rec.id,bed.full);
  if(!saveSP()){rec.thumb='';saveSP()}closeBill();renderSplit()};
 $('#b-del').onclick=()=>{if(!bed)return;if(!bDel){bDel=true;$('#b-del').textContent=tt('กดอีกครั้งเพื่อยืนยัน','Tap again to confirm');return}SP.bills=SP.bills.filter(x=>x.id!=bed.id);idb.del('bill-'+bed.id);saveSP();closeBill();renderSplit()};
