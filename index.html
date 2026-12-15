@@ -56,7 +56,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 <body>
 
 <style>
-header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:6}
+header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:6}.bkbar{border-top:1px solid var(--line)}.bkbar .wrap{display:block;padding-top:2px;padding-bottom:2px}#bkb{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;font-size:16px;padding:8px 2px;min-height:40px;cursor:pointer}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
 .logo i{width:32px;height:32px;border-radius:9px;background:var(--accb);display:grid;place-items:center;color:#fff;font-style:normal;font-size:17px;flex:none}
@@ -80,7 +80,7 @@ header .wrap{flex-wrap:nowrap}.logo{flex:0 1 auto;min-width:0;white-space:nowrap
 <a class="logo" href="#home"><i>返</i><span>Okaeshi <span class="mute" style="font-weight:500" data-t="tag">คืนภาษีญี่ปุ่น</span></span></a>
 <div class="hd"><a class="sosb" href="#sos" aria-label="SOS emergency">SOS</a><a class="sup" href="#about" aria-label="Buy me a coffee"><b class="cf">☕</b><span data-t="supb">เลี้ยงกาแฟ</span></a><button class="lang" id="mnb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="mnu" id="mnu" hidden></div>
-<span hidden><button id="srb"></button><button id="fsb"></button><button id="theme"></button><button id="lang"></button></span></div></div></header>
+<span hidden><button id="srb"></button><button id="fsb"></button><button id="theme"></button><button id="lang"></button></span></div></div><div class="bkbar" id="bkbar" hidden><div class="wrap"><button type="button" id="bkb"></button></div></div></header>
 <div class="wrap"><div class="adslot" data-slot="top"></div></div>
 
 <style>
@@ -758,8 +758,13 @@ function lang(){
  $('#f-store').placeholder=d('typ');
  route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();if(typeof paintTheme=='function')paintTheme();if(typeof renderSOS=='function')renderSOS();if(typeof renderTalk=='function'){renderTalk();renderTrain()}if(typeof renderWx=='function'){renderWx();renderWxBand()}if(typeof renderNews=='function'){renderNews();renderNwBand()}if(typeof renderNet=='function')renderNet();if(typeof renderTrFaq=='function')renderTrFaq();if(typeof renderBag=='function')renderBag();if(typeof renderVjw=='function')renderVjw();if(typeof renderRfm=='function'){renderRfm();renderRfc()}if(typeof renderCoffee=='function'){renderCoffee();coffeeStrips()}if(typeof renderInstall=='function'){renderInstall();renderBackup()}if(typeof renderAds=='function')renderAds();
 }
+/* Back bar: on any page that isn't home or a bottom tab, show "‹ Back to …" under the header */
+let navPrev=null,navCur=null;
+function backBar(v,ids){const bar=$('#bkbar');if(!bar)return;const sub=v!='home'&&!ids.includes(v);bar.hidden=!sub;if(!sub)return;
+ const inApp=navPrev&&navPrev!=v,to=inApp?navPrev:(ids.includes('tools')||v!='tools'?'tools':'home'),pg=(()=>{try{return PGN[to]}catch(e){return null}})(),nm=pg?tt(pg[1],pg[2]):tt('เครื่องมือ','Tools');
+ const b=$('#bkb');b.textContent='‹ '+tt('กลับไป','Back to')+' '+nm;b.onclick=()=>{if(inApp&&history.length>1)history.back();else location.hash=to}}
 function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v=='pass'){v='train';setTimeout(()=>{const h=$('#pass-h');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},250)}if(v!='help'&&!ALLT.some(t=>t[0]==v))v='home';
- $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='sos'&&typeof renderSOS=='function')renderSOS();if(v=='talk'&&typeof renderTalk=='function')renderTalk();if(v=='train'&&typeof renderTrain=='function')renderTrain();if(v=='weather'&&typeof renderWx=='function'){renderWx();loadWx(wxCity)}if(v=='news'&&typeof renderNews=='function'){renderNews();loadNews()}if(v=='net'&&typeof renderNet=='function')renderNet();if(v=='bag'&&typeof renderBag=='function')renderBag();if(v=='vjw'&&typeof renderVjw=='function')renderVjw();if(v=='tools'&&typeof renderCus=='function')renderCus();const ids=TABS.map(t=>t[0]);$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||(!ids.includes(v)&&['split','sos','stores','train','weather','news','net','bag','vjw'].includes(v)&&a.dataset.v=='tools')));if(v=='home'&&typeof renderPhase=='function')renderPhase();window.scrollTo(0,0)}
+ $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='sos'&&typeof renderSOS=='function')renderSOS();if(v=='talk'&&typeof renderTalk=='function')renderTalk();if(v=='train'&&typeof renderTrain=='function')renderTrain();if(v=='weather'&&typeof renderWx=='function'){renderWx();loadWx(wxCity)}if(v=='news'&&typeof renderNews=='function'){renderNews();loadNews()}if(v=='net'&&typeof renderNet=='function')renderNet();if(v=='bag'&&typeof renderBag=='function')renderBag();if(v=='vjw'&&typeof renderVjw=='function')renderVjw();if(v=='tools'&&typeof renderCus=='function')renderCus();const ids=TABS.map(t=>t[0]);if(v!=navCur){navPrev=navCur;navCur=v}backBar(v,ids);$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||(!ids.includes(v)&&['split','sos','stores','train','weather','news','net','bag','vjw'].includes(v)&&a.dataset.v=='tools')));if(v=='home'&&typeof renderPhase=='function')renderPhase();window.scrollTo(0,0)}
 
 /* images */
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=typeof src=='string'?src:URL.createObjectURL(src)})}
@@ -1883,7 +1888,7 @@ function renderInstall(){const el=$('#inst');if(!el)return;if(isStandalone()){el
  el.innerHTML=`${ILL.phone}<div><b style="font-size:18px;display:block">${tt('เพิ่ม Okaeshi ลงหน้าจอมือถือ','Add Okaeshi to your home screen')}</b><p class="mute" style="margin:4px 0 10px">${tt('เปิดได้เหมือนแอป และใช้ได้แม้ไม่มีเน็ต เช่นที่สนามบิน ใบเสร็จ เบอร์ฉุกเฉิน และเช็กลิสต์ยังเปิดดูได้','Opens like an app and works offline — receipts, emergency numbers and checklists still open at the airport.')}</p>${how}</div>`;
  const b=$('#inst-b');if(b)b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;renderInstall()}}
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-const BUILD='2026-12-16a';let updChk=Date.now();
+const BUILD='2026-12-16b';let updChk=Date.now();
 setTimeout(()=>loadNews(),1500);
 async function checkUpdate(){updChk=Date.now();try{const t=await (await fetch('./?build='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!=BUILD&&!$('#updbar')){const b=document.createElement('button');b.id='updbar';b.className='updbar';b.innerHTML='✨ '+tt('มีเวอร์ชันใหม่ แตะเพื่ออัปเดต','A new version is ready — tap to update');b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-updChk>10*6e4)checkUpdate()});setInterval(()=>{if(document.visibilityState=='visible')checkUpdate()},30*6e4);
@@ -2046,7 +2051,7 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t=='da
 function paintTheme(){const dk=isDark();$('#theme').textContent=dk?'☀️':'🌙';$('#theme').title=dk?tt('โหมดสว่าง','Light mode'):tt('โหมดมืด','Dark mode');document.querySelector('meta[name=theme-color]').content=dk?'#0e1424':'#1f3a8a'}
 $('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;ls.set('tr_theme',t);paintTheme()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);
-$('#lang').onclick=()=>{L=L=='th'?'en':'th';ls.set('tr_lang',L);lang()};
+$('#lang').onclick=()=>{L=L=='th'?'en':'th';ls.set('tr_lang',L);lang();if(navCur)backBar(navCur,TABS.map(t=>t[0]))};
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key=='Escape'){$('#lb').classList.remove('on');if(ed)closeEd();if(bed)closeBill()}});
 // ===== text size
